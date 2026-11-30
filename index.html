@@ -530,6 +530,7 @@
     }
     .timer-top-bar #transitionBtn,
     .timer-top-bar .transition-dock-btn{
+      position:relative;
       flex:0 0 148px;
       width:148px;
       min-width:0;
@@ -551,6 +552,41 @@
       line-height:1.05;
       cursor:pointer;
       transition:background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.1s;
+    }
+    .timer-top-bar .transition-dock-btn .btn-badge{
+      position:absolute;
+      top:4px;
+      right:5px;
+      min-width:17px;
+      height:17px;
+      padding:0 4px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.24);
+      color:#ffffff;
+      font-size:10.5px;
+      font-weight:700;
+      line-height:17px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+      user-select:none;
+      opacity:0.85;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);
+      transition:transform .15s ease, opacity .15s ease, background-color .15s ease;
+    }
+    .timer-top-bar .transition-dock-btn .btn-badge.has-count{
+      opacity:1;
+      background:rgba(15,23,42,0.62);
+    }
+    .timer-top-bar .transition-dock-btn .btn-badge.pulse{
+      transform:scale(1.22);
+    }
+    .timer-top-bar .transition-dock-btn:disabled .btn-badge{
+      opacity:0.45;
+    }
+    .timer-top-bar .transition-dock-btn:disabled .btn-badge.has-count{
+      opacity:0.72;
     }
     .timer-top-bar .transition-dock-btn svg{
       display:block;
@@ -1780,21 +1816,6 @@
             </div>
           </div>
 
-          <div class="question-group" id="qRegulationSpaceGroup" style="display: none;">
-            <div class="label">Is there a regulation space in the classroom?</div>
-            <div class="yn-group">
-              <button id="q3YesBtn" class="btn yn yes" type="button">Yes</button>
-              <button id="q3NoBtn" class="btn yn no" type="button">No</button>
-            </div>
-          </div>
-
-          <div class="question-group" id="qZonesGraphicGroup" style="display: none;">
-            <div class="label">Is there a graphic depicting the character trait of the month?</div>
-            <div class="yn-group">
-              <button id="q4YesBtn" class="btn yn yes" type="button">Yes</button>
-              <button id="q4NoBtn" class="btn yn no" type="button">No</button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1805,7 +1826,23 @@
         </header>
 
         <div id="characterStrongForm" style="display: flex; flex-direction: column; gap: 4px; align-items: stretch;">
-          <div style="font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 500;">Scale: <strong>0</strong> = Not Present &nbsp;|&nbsp; <strong>1</strong> = Partial &nbsp;|&nbsp; <strong>2</strong> = Fully Implemented</div>
+          <div class="question-group" id="qRegulationSpaceGroup">
+            <div class="label">Is there a regulation space in the classroom?</div>
+            <div class="yn-group">
+              <button id="q3YesBtn" class="btn yn yes" type="button">Yes</button>
+              <button id="q3NoBtn" class="btn yn no" type="button">No</button>
+            </div>
+          </div>
+
+          <div class="question-group" id="qZonesGraphicGroup">
+            <div class="label">Is there a graphic depicting the character trait of the month?</div>
+            <div class="yn-group">
+              <button id="q4YesBtn" class="btn yn yes" type="button">Yes</button>
+              <button id="q4NoBtn" class="btn yn no" type="button">No</button>
+            </div>
+          </div>
+
+          <div style="font-size: 13px; color: var(--muted); margin: 10px 0; font-weight: 500;">Scale: <strong>0</strong> = Not Present &nbsp;|&nbsp; <strong>1</strong> = Partial &nbsp;|&nbsp; <strong>2</strong> = Fully Implemented</div>
 
           <div class="question-row" id="csRow0">
             <span class="question-label">Educator models warm & respectful interactions</span>
@@ -2032,7 +2069,7 @@
     <div id="runBottomDock" class="run-bottom-dock" aria-label="Pinned timer and navigation controls">
       <div class="run-bottom-dock-inner">
         <section class="run-dock-card timer-top-bar" aria-label="Timer and controls">
-          <button id="transitionBtn" class="btn transition-dock-btn" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg><span class="dock-btn-label">Transition</span></button>
+          <button id="transitionBtn" class="btn transition-dock-btn" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg><span class="dock-btn-label">Transition</span><span class="btn-badge" id="badge-transition" aria-hidden="true">0</span></button>
           <div class="timer-right-group">
             <button id="startBtn" class="btn start" type="button" aria-label="Start"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></button>
             <div class="stat">
@@ -2635,23 +2672,23 @@
         
         q3YesBtn.addEventListener("click", () => {
           state.regulationSpace = state.regulationSpace === "Yes" ? null : "Yes";
-          state.questionsButtonsClicked = true;
+          state.praiseRatingsTouched = !!(state.regulationSpace || state.characterTraitGraphic || (state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined)));
           updateUI();
         });
         q3NoBtn.addEventListener("click", () => {
           state.regulationSpace = state.regulationSpace === "No" ? null : "No";
-          state.questionsButtonsClicked = true;
+          state.praiseRatingsTouched = !!(state.regulationSpace || state.characterTraitGraphic || (state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined)));
           updateUI();
         });
         
         q4YesBtn.addEventListener("click", () => {
           state.characterTraitGraphic = state.characterTraitGraphic === "Yes" ? null : "Yes";
-          state.questionsButtonsClicked = true;
+          state.praiseRatingsTouched = !!(state.regulationSpace || state.characterTraitGraphic || (state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined)));
           updateUI();
         });
         q4NoBtn.addEventListener("click", () => {
           state.characterTraitGraphic = state.characterTraitGraphic === "No" ? null : "No";
-          state.questionsButtonsClicked = true;
+          state.praiseRatingsTouched = !!(state.regulationSpace || state.characterTraitGraphic || (state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined)));
           updateUI();
         });
 
@@ -2661,11 +2698,12 @@
             state.lessonTargetPosted ||
             state.lessonReadBefore ||
             state.groupsStructured ||
-            state.allLessonElementsTaught ||
-            (isPraiseOrAll && (state.regulationSpace || state.characterTraitGraphic))
+            state.allLessonElementsTaught
           );
           const hasAnyCsRating = isPraiseOrAll && !!(
-            state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined)
+            state.regulationSpace ||
+            state.characterTraitGraphic ||
+            (state.praiseRatings && state.praiseRatings.some(r => r !== null && r !== undefined))
           );
 
           if (!hasAnyQuestionAnswer) {
@@ -2676,8 +2714,6 @@
             state.groupsStructured = null;
             state.allLessonElementsTaught = null;
             state.skippedLessonItems = "";
-            state.regulationSpace = null;
-            state.characterTraitGraphic = null;
             state.questionsButtonsClicked = false;
           } else {
             state.skipQuestions = false;
@@ -2686,6 +2722,8 @@
 
           if (!hasAnyCsRating) {
             state.skipSELObservations = true;
+            state.regulationSpace = null;
+            state.characterTraitGraphic = null;
             state.praiseRatings = [null, null, null, null, null, null];
             state.praiseRatingsTouched = false;
           } else {
@@ -3480,6 +3518,7 @@
         const undoBtn = document.getElementById("undoBtn");
 
         const OTR_BUTTON_MAP = [
+          { badgeId: "badge-transition", kinds: ["transition"] },
           { badgeId: "badge-structWhole", kinds: ["structWhole"] },
           { badgeId: "badge-structSmall", kinds: ["structSmall"] },
           { badgeId: "badge-structPartners", kinds: ["structPartners"] },
@@ -5377,22 +5416,29 @@
           }
         }
 
+        const makeLine = (text, binsArray, color) => {
+          if (binsArray && Array.isArray(binsArray)) {
+            return { text, sparkline: { bins: binsArray, color } };
+          }
+          return text;
+        };
+
         if (state.mode === "NotesOnly") {
           lines.push("");
           lines.push("Note: Both OTR and Instructional Feedback observation timers were turned off during this observation.");
         } else if (state.mode === "Praise") {
           lines.push("Instructional Feedback:");
-          lines.push(`  Specific Praise: ${specific}`);
-          lines.push(`  General Praise: ${general}`);
-          lines.push(`  Corrective Feedback: ${corrective}`);
+          lines.push(makeLine(`  Specific Praise: ${specific}`, bins && bins.specific, "#22c55e"));
+          lines.push(makeLine(`  General Praise: ${general}`, bins && bins.general, "#4ade80"));
+          lines.push(makeLine(`  Corrective Feedback: ${corrective}`, bins && bins.corrective, "#38bdf8"));
           if (customPraiseTotals && customPraiseTotals.length > 0) {
             for (const item of customPraiseTotals) {
-              lines.push(`  ${item.label}: ${item.count}`);
+              lines.push(makeLine(`  ${item.label}: ${item.count}`, item.id && bins ? bins[item.id] : null, "#2dd4bf"));
             }
           }
-          lines.push(`  Redirective Statements: ${redirect}`);
-          lines.push(`  General Criticism: ${genCrit}`);
-          lines.push(`  Individual Criticism: ${indCrit}`);
+          lines.push(makeLine(`  Redirective Statements: ${redirect}`, bins && bins.redirect, "#fb923c"));
+          lines.push(makeLine(`  General Criticism: ${genCrit}`, bins && bins.genCrit, "#f87171"));
+          lines.push(makeLine(`  Individual Criticism: ${indCrit}`, bins && bins.indCrit, "#ef4444"));
           lines.push(`Total Statements: ${otrTotal}`);
 
           // 5-minute increment ratios placed directly under raw data of instructional feedback
@@ -5421,14 +5467,14 @@
             }
           }
           
-          const hasQuestionsObservations = !skipQuestions && !!(regulationSpace || characterTraitGraphic);
+          const hasQuestionsObservations = !skipSELObservations && !!(regulationSpace || characterTraitGraphic);
           const hasSelObservations = !skipSELObservations && praiseRatings && praiseRatings.some(r => r !== null && r !== undefined);
           if (hasQuestionsObservations || hasSelObservations) {
             const labels = ["0 - Not Present", "1 - Partial", "2 - Fully Implemented"];
             lines.push("");
             lines.push("Observations:");
-            if (!skipQuestions && regulationSpace) addWrappedResultLine(lines, `Is there a regulation space in the classroom?: ${regulationSpace}`, 85);
-            if (!skipQuestions && characterTraitGraphic) addWrappedResultLine(lines, `Is there a graphic depicting the character trait of the month?: ${characterTraitGraphic}`, 85);
+            if (!skipSELObservations && regulationSpace) addWrappedResultLine(lines, `Is there a regulation space in the classroom?: ${regulationSpace}`, 85);
+            if (!skipSELObservations && characterTraitGraphic) addWrappedResultLine(lines, `Is there a graphic depicting the character trait of the month?: ${characterTraitGraphic}`, 85);
             if (hasSelObservations) {
               const csPrompts = [
                 "Educator models warm & respectful interactions",
@@ -5493,24 +5539,24 @@
           if (totalWholeClicks > 0) {
             lines.push("Whole Group:");
             // Column 1
-            lines.push(`  Choral Response: ${w.choral || 0}`);
-            lines.push(`  Written Responses: ${w.written || 0}`);
-            lines.push(`  Nonverbal Response: ${w.nonverbal || 0}`);
-            lines.push(`  Cloze Reading: ${w.cloze || 0}`);
+            lines.push(makeLine(`  Choral Response: ${w.choral || 0}`, bins && bins.otrWhole_choral, "#7b47c4"));
+            lines.push(makeLine(`  Written Responses: ${w.written || 0}`, bins && bins.otrWhole_written, "#8758ca"));
+            lines.push(makeLine(`  Nonverbal Response: ${w.nonverbal || 0}`, bins && bins.otrWhole_nonverbal, "#9166cf"));
+            lines.push(makeLine(`  Cloze Reading: ${w.cloze || 0}`, bins && bins.otrWhole_cloze, "#9b75d4"));
             // Column 2
-            lines.push(`  Precision Partner: ${w.precision || 0}`);
-            if (w.elbow) lines.push(`  Elbow Partner: ${w.elbow}`);
-            lines.push(`  Think, Pair, Share: ${w.tps || 0}`);
+            lines.push(makeLine(`  Precision Partner: ${w.precision || 0}`, bins && bins.otrWhole_precision, "#6f3bbf"));
+            if (w.elbow) lines.push(makeLine(`  Elbow Partner: ${w.elbow}`, bins && bins.otrWhole_elbow, "#713ebf"));
+            lines.push(makeLine(`  Think, Pair, Share: ${w.tps || 0}`, bins && bins.otrWhole_tps, "#7d4dc7"));
             // Column 3
-            lines.push(`  Warm Response: ${w.warm || 0}`);
-            lines.push(`  Cold Response: ${w.cold || 0}`);
-            lines.push(`  Volunteer: ${w.volunteer || 0}`);
-            if (w.whiteboard) lines.push(`  White Board Response: ${w.whiteboard}`);
-            if (w.groupDisc) lines.push(`  Group Discussion: ${w.groupDisc}`);
-            if (w.teamShare) lines.push(`  Team Share: ${w.teamShare}`);
+            lines.push(makeLine(`  Warm Response: ${w.warm || 0}`, bins && bins.otrWhole_warm, "#5b21b6"));
+            lines.push(makeLine(`  Cold Response: ${w.cold || 0}`, bins && bins.otrWhole_cold, "#6732ba"));
+            lines.push(makeLine(`  Volunteer: ${w.volunteer || 0}`, bins && bins.otrWhole_volunteer, "#7544c2"));
+            if (w.whiteboard) lines.push(makeLine(`  White Board Response: ${w.whiteboard}`, bins && bins.otrWhole_whiteboard, "#8758ca"));
+            if (w.groupDisc) lines.push(makeLine(`  Group Discussion: ${w.groupDisc}`, bins && bins.otrWhole_groupDisc, "#713ebf"));
+            if (w.teamShare) lines.push(makeLine(`  Team Share: ${w.teamShare}`, bins && bins.otrWhole_teamShare, "#6f3bbf"));
             if (customOtrTotals && customOtrTotals.whole && customOtrTotals.whole.length > 0) {
               for (const item of customOtrTotals.whole) {
-                lines.push(`  ${item.label}: ${item.count}`);
+                lines.push(makeLine(`  ${item.label}: ${item.count}`, item.id && bins ? bins[item.id] : null, "#7b47c4"));
               }
             }
           }
@@ -5518,24 +5564,24 @@
           if (totalSmallClicks > 0) {
             lines.push("Small Group:");
             // Column 1
-            lines.push(`  Choral Response: ${s.choral || 0}`);
-            lines.push(`  Written Responses: ${s.written || 0}`);
-            lines.push(`  Nonverbal Response: ${s.nonverbal || 0}`);
-            lines.push(`  Cloze Reading: ${s.cloze || 0}`);
+            lines.push(makeLine(`  Choral Response: ${s.choral || 0}`, bins && bins.otrSmall_choral, "#ea5d15"));
+            lines.push(makeLine(`  Written Responses: ${s.written || 0}`, bins && bins.otrSmall_written, "#f07124"));
+            lines.push(makeLine(`  Nonverbal Response: ${s.nonverbal || 0}`, bins && bins.otrSmall_nonverbal, "#ec7f34"));
+            lines.push(makeLine(`  Cloze Reading: ${s.cloze || 0}`, bins && bins.otrSmall_cloze, "#e88c46"));
             // Column 2
-            lines.push(`  Precision Partner: ${s.precision || 0}`);
-            if (s.elbow) lines.push(`  Elbow Partner: ${s.elbow}`);
-            lines.push(`  Think, Pair, Share: ${s.tps || 0}`);
+            lines.push(makeLine(`  Precision Partner: ${s.precision || 0}`, bins && bins.otrSmall_precision, "#e0510f"));
+            if (s.elbow) lines.push(makeLine(`  Elbow Partner: ${s.elbow}`, bins && bins.otrSmall_elbow, "#e55612"));
+            lines.push(makeLine(`  Think, Pair, Share: ${s.tps || 0}`, bins && bins.otrSmall_tps, "#ee681b"));
             // Column 3
-            lines.push(`  Warm Response: ${s.warm || 0}`);
-            lines.push(`  Cold Response: ${s.cold || 0}`);
-            lines.push(`  Volunteer: ${s.volunteer || 0}`);
-            if (s.whiteboard) lines.push(`  White Board Response: ${s.whiteboard}`);
-            if (s.groupDisc) lines.push(`  Group Discussion: ${s.groupDisc}`);
-            if (s.teamShare) lines.push(`  Team Share: ${s.teamShare}`);
+            lines.push(makeLine(`  Warm Response: ${s.warm || 0}`, bins && bins.otrSmall_warm, "#d94308"));
+            lines.push(makeLine(`  Cold Response: ${s.cold || 0}`, bins && bins.otrSmall_cold, "#e24f0d"));
+            lines.push(makeLine(`  Volunteer: ${s.volunteer || 0}`, bins && bins.otrSmall_volunteer, "#eb641a"));
+            if (s.whiteboard) lines.push(makeLine(`  White Board Response: ${s.whiteboard}`, bins && bins.otrSmall_whiteboard, "#f07124"));
+            if (s.groupDisc) lines.push(makeLine(`  Group Discussion: ${s.groupDisc}`, bins && bins.otrSmall_groupDisc, "#e55612"));
+            if (s.teamShare) lines.push(makeLine(`  Team Share: ${s.teamShare}`, bins && bins.otrSmall_teamShare, "#e0510f"));
             if (customOtrTotals && customOtrTotals.small && customOtrTotals.small.length > 0) {
               for (const item of customOtrTotals.small) {
-                lines.push(`  ${item.label}: ${item.count}`);
+                lines.push(makeLine(`  ${item.label}: ${item.count}`, item.id && bins ? bins[item.id] : null, "#ea5d15"));
               }
             }
           }
@@ -5567,14 +5613,14 @@
         }
 
         if (state.mode !== "Praise" && !isSubsequentBlock && !state.allIncludeSel) {
-          const nonPraiseHasQuestions = !skipQuestions && !!(regulationSpace || characterTraitGraphic);
+          const nonPraiseHasQuestions = !skipSELObservations && !!(regulationSpace || characterTraitGraphic);
           const nonPraiseHasSel = !skipSELObservations && praiseRatings && praiseRatings.some(r => r !== null && r !== undefined);
           if (nonPraiseHasQuestions || nonPraiseHasSel) {
             const labels = ["0 - Not Present", "1 - Partial", "2 - Fully Implemented"];
             lines.push("");
             lines.push("Observations:");
-            if (!skipQuestions && regulationSpace) addWrappedResultLine(lines, `Is there a regulation space in the classroom?: ${regulationSpace}`, 85);
-            if (!skipQuestions && characterTraitGraphic) addWrappedResultLine(lines, `Is there a graphic depicting the character trait of the month?: ${characterTraitGraphic}`, 85);
+            if (!skipSELObservations && regulationSpace) addWrappedResultLine(lines, `Is there a regulation space in the classroom?: ${regulationSpace}`, 85);
+            if (!skipSELObservations && characterTraitGraphic) addWrappedResultLine(lines, `Is there a graphic depicting the character trait of the month?: ${characterTraitGraphic}`, 85);
             if (nonPraiseHasSel) {
               const csPrompts = [
                 "Educator models warm & respectful interactions",
@@ -5648,6 +5694,486 @@
         return { group: "small", label: "Small Group OTR", color: "#ea5d15" };
       }
 
+      function renderSparklineTimelineHeader(root, svgNS, sparkX, sparkW, colW, totalMinutes, yPos, fontSans) {
+        for (let m = 0; m < totalMinutes; m++) {
+          const colCenter = sparkX + m * colW + (colW / 2);
+          let showText = false;
+          if (colW >= 18) {
+            showText = true;
+          } else if (colW >= 13) {
+            showText = (m === 0 || (m + 1) % 2 === 0 || m === totalMinutes - 1);
+          } else {
+            showText = (m === 0 || (m + 1) % 5 === 0 || m === totalMinutes - 1);
+          }
+
+          if (showText) {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter,
+              y: yPos - 1,
+              "text-anchor": "middle",
+              "font-size": 10,
+              "font-family": fontSans,
+              "font-weight": 700,
+              fill: "#475569"
+            }, `${m + 1}'`));
+          } else {
+            root.appendChild(el(svgNS, "line", {
+              x1: colCenter,
+              y1: yPos - 5,
+              x2: colCenter,
+              y2: yPos - 2,
+              stroke: "#94a3b8",
+              "stroke-width": 1
+            }));
+          }
+        }
+      }
+
+      function renderColumnSparkline(root, svgNS, sparkline, sparkX, sparkW, colW, totalMinutes, yPos, unitH = 3, transitionEvents = []) {
+        const trackH = 18;
+        const trackY = yPos - 14;
+        const baseY = trackY + trackH - 3;
+
+        for (let m = 1; m < totalMinutes; m++) {
+          const lx = sparkX + m * colW;
+          root.appendChild(el(svgNS, "line", {
+            x1: lx,
+            y1: trackY + 1,
+            x2: lx,
+            y2: trackY + trackH - 1,
+            stroke: "#e2e8f0",
+            "stroke-width": 1,
+            "stroke-dasharray": colW > 25 ? "2 2" : "none"
+          }));
+        }
+
+        root.appendChild(el(svgNS, "line", {
+          x1: sparkX,
+          y1: baseY,
+          x2: sparkX + sparkW,
+          y2: baseY,
+          stroke: "#cbd5e1",
+          "stroke-width": 1
+        }));
+
+        const bins = sparkline.bins || [];
+        const maxBarH = 15;
+        const barW = Math.max(4, Math.min(18, Math.round(colW * 0.6)));
+
+        for (let m = 0; m < totalMinutes; m++) {
+          const count = bins[m] || 0;
+          const colCenter = sparkX + m * colW + (colW / 2);
+          const barX = colCenter - (barW / 2);
+
+          if (count === 0) {
+            root.appendChild(el(svgNS, "circle", {
+              cx: colCenter,
+              cy: baseY,
+              r: 1.5,
+              fill: "#cbd5e1"
+            }));
+          } else {
+            const barH = Math.min(maxBarH, Math.max(2, Math.round(count * unitH * 10) / 10));
+            const barY = baseY - barH;
+
+            const rectEl = el(svgNS, "rect", {
+              x: barX,
+              y: barY,
+              width: barW,
+              height: barH,
+              rx: 1,
+              fill: sparkline.color || "#38bdf8"
+            });
+            rectEl.appendChild(el(svgNS, "title", {}, `${count} in min ${m + 1}`));
+            root.appendChild(rectEl);
+
+            if (count > 1 && unitH >= 2) {
+              for (let pt = 1; pt < count; pt++) {
+                const tickY = baseY - Math.round(pt * unitH * 10) / 10;
+                if (tickY > barY + 1) {
+                  root.appendChild(el(svgNS, "line", {
+                    x1: barX,
+                    y1: tickY,
+                    x2: barX + barW,
+                    y2: tickY,
+                    stroke: "#ffffff",
+                    "stroke-width": 1
+                  }));
+                }
+              }
+            }
+          }
+        }
+
+        if (transitionEvents && transitionEvents.length > 0 && totalMinutes > 0) {
+          const totalWindowMs = totalMinutes * 60000;
+          for (const tev of transitionEvents) {
+            const tx = sparkX + Math.max(0, Math.min(1, tev.tMs / totalWindowMs)) * sparkW;
+            root.appendChild(el(svgNS, "line", {
+              x1: tx,
+              y1: trackY,
+              x2: tx,
+              y2: baseY + 1,
+              stroke: "#6b7280",
+              "stroke-width": 2,
+              "stroke-dasharray": "1.5 3",
+              "stroke-linecap": "round"
+            }));
+          }
+        }
+      }
+
+      function renderTotalGroupPanel(root, svgNS, options) {
+        const {
+          panelY, panelX = 495, panelW = 285, fontSans,
+          totalMinutes, colW, sparkW,
+          counts, minuteEvents, totalCount,
+          panelTitle, groupLabel, transitionEvents = []
+        } = options;
+
+        const totalColW = colW;
+        const totalSparkW = sparkW;
+        const totalSparkX = panelX + (panelW - totalSparkW) / 2;
+        const totalBarW = Math.max(4, Math.min(18, Math.round(totalColW * 0.6)));
+
+        const timelineY = panelY + 14;
+        const baseY = panelY + 68;
+        const maxCount = Math.max(1, ...counts);
+        const maxBarH = 34;
+        const unitH = maxCount <= 4 ? 7 : (maxBarH / maxCount);
+
+        for (let m = 0; m < totalMinutes; m++) {
+          const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
+          const showMin = (totalColW >= 18) || (m === 0 || (m + 1) % 5 === 0 || m === totalMinutes - 1);
+          if (showMin) {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter,
+              y: timelineY,
+              "text-anchor": "middle",
+              "font-size": 9.5,
+              "font-family": fontSans,
+              "font-weight": 700,
+              fill: "#475569"
+            }, `${m + 1}'`));
+          } else {
+            root.appendChild(el(svgNS, "line", {
+              x1: colCenter,
+              y1: timelineY - 4,
+              x2: colCenter,
+              y2: timelineY - 1,
+              stroke: "#94a3b8",
+              "stroke-width": 1
+            }));
+          }
+        }
+
+        root.appendChild(el(svgNS, "line", {
+          x1: totalSparkX,
+          y1: baseY,
+          x2: totalSparkX + totalSparkW,
+          y2: baseY,
+          stroke: "#94a3b8",
+          "stroke-width": 1.5
+        }));
+
+        for (let m = 1; m < totalMinutes; m++) {
+          const lx = totalSparkX + m * totalColW;
+          root.appendChild(el(svgNS, "line", {
+            x1: lx,
+            y1: timelineY + 4,
+            x2: lx,
+            y2: baseY + 2,
+            stroke: "#e2e8f0",
+            "stroke-width": 1,
+            "stroke-dasharray": totalColW > 24 ? "2 2" : "none"
+          }));
+        }
+
+        for (let m = 0; m < totalMinutes; m++) {
+          const list = minuteEvents[m] || [];
+          const count = list.length;
+          const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
+          const barX = colCenter - (totalBarW / 2);
+
+          if (count === 0) {
+            root.appendChild(el(svgNS, "circle", { cx: colCenter, cy: baseY, r: 1.5, fill: "#cbd5e1" }));
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: baseY - 6, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#64748b"
+            }, "0"));
+          } else {
+            let curY = baseY;
+            for (let idx = 0; idx < list.length; idx++) {
+              const ev = list[idx];
+              const details = getOtrEventDetails(ev.kind);
+              const segColor = ev._customColor || details.color;
+              const segLabel = ev._customLabel || details.label;
+              const segH = Math.max(2, Math.round(unitH * 10) / 10);
+              const segY = curY - segH;
+
+              const rectEl = el(svgNS, "rect", {
+                x: barX, y: segY, width: totalBarW, height: segH,
+                rx: (curY === baseY ? 1 : 0), fill: segColor
+              });
+              rectEl.appendChild(el(svgNS, "title", {}, `Min ${m + 1}, #${idx + 1}: ${groupLabel} - ${segLabel}`));
+              root.appendChild(rectEl);
+
+              if (idx > 0) {
+                root.appendChild(el(svgNS, "line", {
+                  x1: barX, y1: curY, x2: barX + totalBarW, y2: curY,
+                  stroke: "#ffffff", "stroke-width": 1
+                }));
+              }
+              curY -= segH;
+            }
+
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: curY - 4, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#64748b"
+            }, String(count)));
+          }
+        }
+
+        if (transitionEvents && transitionEvents.length > 0 && totalMinutes > 0) {
+          const totalWindowMs = totalMinutes * 60000;
+          for (const tev of transitionEvents) {
+            const tx = totalSparkX + Math.max(0, Math.min(1, tev.tMs / totalWindowMs)) * totalSparkW;
+            root.appendChild(el(svgNS, "line", {
+              x1: tx,
+              y1: timelineY + 4,
+              x2: tx,
+              y2: baseY + 2,
+              stroke: "#6b7280",
+              "stroke-width": 2.6,
+              "stroke-dasharray": "2 4.5",
+              "stroke-linecap": "round"
+            }));
+          }
+        }
+
+        root.appendChild(el(svgNS, "text", {
+          x: panelX + panelW / 2, y: panelY + 92, "text-anchor": "middle",
+          "font-size": 11, "font-weight": 800, "font-family": fontSans,
+          fill: "#334155", "letter-spacing": "0.5px"
+        }, panelTitle));
+
+        const rateNum = totalMinutes > 0 ? (totalCount / totalMinutes) : 0;
+        const rateVal = rateNum.toFixed(1);
+        const isGoalMet = rateNum >= 3;
+        const ratioColor = isGoalMet ? "#16a34a" : "#dc2626";
+
+        const statTextEl = el(svgNS, "text", { x: panelX + panelW / 2, y: panelY + 114, "text-anchor": "middle", "font-family": fontSans });
+        statTextEl.appendChild(el(svgNS, "tspan", { "font-size": 20, "font-weight": 800, fill: ratioColor }, `${rateVal}`));
+        statTextEl.appendChild(el(svgNS, "tspan", { "font-size": 12, "font-weight": 600, fill: "#64748b" }, ` / min  ·  ${totalCount} total`));
+        root.appendChild(statTextEl);
+
+        root.appendChild(el(svgNS, "text", {
+          x: panelX + panelW / 2, y: panelY + 130, "text-anchor": "middle",
+          "font-size": 10.5, "font-weight": 600, "font-family": fontSans, fill: "#64748b"
+        }, "Goal: 3–5 / min"));
+      }
+
+      function renderTotalInstructionalFeedbackPyramidPanel(root, svgNS, options) {
+        const {
+          panelY, panelX = 495, panelW = 285, fontSans,
+          totalMinutes, colW, sparkW,
+          posBins, negBins, totalPos, totalNeg, ratioVal, praiseRatioColor,
+          specificLine, generalLine, correctiveLine, customPositiveLines,
+          redirectLine, genCritLine, indCritLine,
+          transitionEvents = []
+        } = options;
+
+        const maxPosCount = Math.max(0, ...posBins);
+        const maxNegCount = Math.max(0, ...negBins);
+        const maxPyramidCount = Math.max(1, maxPosCount, maxNegCount);
+
+        const totalColW = colW;
+        const totalSparkW = sparkW;
+        const totalSparkX = Math.max(panelX + 38, Math.min(panelX + panelW - totalSparkW - 4, panelX + (panelW - totalSparkW) / 2));
+        const timelineY = panelY + 14;
+        const baseY = panelY + 58;
+        const maxBarH = 26;
+        const pyramidUnitH = maxPyramidCount <= 4 ? 6 : (maxBarH / maxPyramidCount);
+
+        for (let m = 0; m < totalMinutes; m++) {
+          const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
+          const showMin = (totalColW >= 18) || (m === 0 || (m + 1) % 5 === 0 || m === totalMinutes - 1);
+          if (showMin) {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: timelineY, "text-anchor": "middle",
+              "font-size": 9.5, "font-family": fontSans, "font-weight": 700, fill: "#475569"
+            }, `${m + 1}'`));
+          } else {
+            root.appendChild(el(svgNS, "line", {
+              x1: colCenter, y1: timelineY - 4, x2: colCenter, y2: timelineY - 1, stroke: "#94a3b8", "stroke-width": 1
+            }));
+          }
+        }
+
+        root.appendChild(el(svgNS, "line", {
+          x1: totalSparkX, y1: baseY, x2: totalSparkX + totalSparkW, y2: baseY, stroke: "#94a3b8", "stroke-width": 1.5
+        }));
+
+        root.appendChild(el(svgNS, "text", {
+          x: totalSparkX - 5, y: baseY - 10, "text-anchor": "end",
+          "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#16a34a"
+        }, "+ Pos"));
+
+        root.appendChild(el(svgNS, "text", {
+          x: totalSparkX - 5, y: baseY + 18, "text-anchor": "end",
+          "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#dc2626"
+        }, "− Neg"));
+
+        for (let m = 1; m < totalMinutes; m++) {
+          const lx = totalSparkX + m * totalColW;
+          root.appendChild(el(svgNS, "line", {
+            x1: lx, y1: timelineY + 4, x2: lx, y2: baseY + maxBarH + 2, stroke: "#e2e8f0", "stroke-width": 1,
+            "stroke-dasharray": totalColW > 24 ? "2 2" : "none"
+          }));
+        }
+
+        const totalBarW = Math.max(4, Math.min(18, Math.round(totalColW * 0.6)));
+
+        for (let m = 0; m < totalMinutes; m++) {
+          const pCount = posBins[m] || 0;
+          const nCount = negBins[m] || 0;
+          const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
+          const barX = colCenter - (totalBarW / 2);
+
+          if (pCount === 0 && nCount === 0) {
+            root.appendChild(el(svgNS, "circle", { cx: colCenter, cy: baseY, r: 1.5, fill: "#cbd5e1" }));
+          }
+
+          let curY = baseY;
+          if (pCount > 0) {
+            const posSegs = [
+              { label: "Specific Praise", count: (specificLine && specificLine.sparkline && specificLine.sparkline.bins && specificLine.sparkline.bins[m]) || 0, color: "#22c55e" },
+              { label: "General Praise", count: (generalLine && generalLine.sparkline && generalLine.sparkline.bins && generalLine.sparkline.bins[m]) || 0, color: "#4ade80" },
+              { label: "Corrective Feedback", count: (correctiveLine && correctiveLine.sparkline && correctiveLine.sparkline.bins && correctiveLine.sparkline.bins[m]) || 0, color: "#38bdf8" }
+            ];
+            for (const cl of customPositiveLines) {
+              posSegs.push({ label: cl.text.trim(), count: (cl.sparkline && cl.sparkline.bins && cl.sparkline.bins[m]) || 0, color: "#2dd4bf" });
+            }
+
+            for (const seg of posSegs) {
+              if (seg.count > 0) {
+                const segH = Math.max(2, Math.round(seg.count * pyramidUnitH * 10) / 10);
+                const segY = curY - segH;
+                const rectEl = el(svgNS, "rect", {
+                  x: barX, y: segY, width: totalBarW, height: segH,
+                  rx: (curY === baseY ? 1 : 0), fill: seg.color
+                });
+                rectEl.appendChild(el(svgNS, "title", {}, `Min ${m + 1}: ${seg.count} ${seg.label} (above line)`));
+                root.appendChild(rectEl);
+
+                if (seg.count > 1 && pyramidUnitH >= 2) {
+                  for (let pt = 1; pt < seg.count; pt++) {
+                    const tickY = curY - Math.round(pt * pyramidUnitH * 10) / 10;
+                    if (tickY > segY + 1) {
+                      root.appendChild(el(svgNS, "line", {
+                        x1: barX, y1: tickY, x2: barX + totalBarW, y2: tickY, stroke: "#ffffff", "stroke-width": 1
+                      }));
+                    }
+                  }
+                }
+                curY -= segH;
+              }
+            }
+          }
+
+          if (pCount > 0) {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: curY - 4, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#16a34a"
+            }, String(pCount)));
+          } else {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: baseY - 6, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#64748b"
+            }, "0"));
+          }
+
+          let curNegY = baseY;
+          if (nCount > 0) {
+            const negSegs = [
+              { label: "Redirective Statements", count: (redirectLine && redirectLine.sparkline && redirectLine.sparkline.bins && redirectLine.sparkline.bins[m]) || 0, color: "#fb923c" },
+              { label: "General Criticism", count: (genCritLine && genCritLine.sparkline && genCritLine.sparkline.bins && genCritLine.sparkline.bins[m]) || 0, color: "#f87171" },
+              { label: "Individual Criticism", count: (indCritLine && indCritLine.sparkline && indCritLine.sparkline.bins && indCritLine.sparkline.bins[m]) || 0, color: "#ef4444" }
+            ];
+
+            for (const seg of negSegs) {
+              if (seg.count > 0) {
+                const segH = Math.max(2, Math.round(seg.count * pyramidUnitH * 10) / 10);
+                const segY = curNegY;
+                const rectEl = el(svgNS, "rect", {
+                  x: barX, y: segY, width: totalBarW, height: segH,
+                  rx: (curNegY === baseY ? 1 : 0), fill: seg.color
+                });
+                rectEl.appendChild(el(svgNS, "title", {}, `Min ${m + 1}: ${seg.count} ${seg.label} (below line)`));
+                root.appendChild(rectEl);
+
+                if (seg.count > 1 && pyramidUnitH >= 2) {
+                  for (let pt = 1; pt < seg.count; pt++) {
+                    const tickY = curNegY + Math.round(pt * pyramidUnitH * 10) / 10;
+                    if (tickY < segY + segH - 1) {
+                      root.appendChild(el(svgNS, "line", {
+                        x1: barX, y1: tickY, x2: barX + totalBarW, y2: tickY, stroke: "#ffffff", "stroke-width": 1
+                      }));
+                    }
+                  }
+                }
+                curNegY += segH;
+              }
+            }
+          }
+
+          if (nCount > 0) {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: curNegY + 10, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#dc2626"
+            }, String(nCount)));
+          } else {
+            root.appendChild(el(svgNS, "text", {
+              x: colCenter, y: baseY + 11, "text-anchor": "middle",
+              "font-size": 8.5, "font-family": fontSans, "font-weight": 700, fill: "#64748b"
+            }, "0"));
+          }
+        }
+
+        if (transitionEvents && transitionEvents.length > 0 && totalMinutes > 0) {
+          const totalWindowMs = totalMinutes * 60000;
+          for (const tev of transitionEvents) {
+            const tx = totalSparkX + Math.max(0, Math.min(1, tev.tMs / totalWindowMs)) * totalSparkW;
+            root.appendChild(el(svgNS, "line", {
+              x1: tx,
+              y1: timelineY + 4,
+              x2: tx,
+              y2: baseY + maxBarH + 2,
+              stroke: "#6b7280",
+              "stroke-width": 2.6,
+              "stroke-dasharray": "2 4.5",
+              "stroke-linecap": "round"
+            }));
+          }
+        }
+
+        root.appendChild(el(svgNS, "text", {
+          x: panelX + panelW / 2, y: panelY + 114, "text-anchor": "middle",
+          "font-size": 11.5, "font-weight": 800, "font-family": fontSans,
+          fill: "#334155", "letter-spacing": "0.5px"
+        }, "TOTAL INSTRUCTIONAL FEEDBACK"));
+
+        const statTextEl = el(svgNS, "text", { x: panelX + panelW / 2, y: panelY + 138, "text-anchor": "middle", "font-family": fontSans });
+        statTextEl.appendChild(el(svgNS, "tspan", { "font-size": 22, "font-weight": 800, fill: praiseRatioColor }, `${ratioVal}`));
+        statTextEl.appendChild(el(svgNS, "tspan", { "font-size": 13, "font-weight": 600, fill: "#64748b" }, ` ratio  ·  +${totalPos} / −${totalNeg}`));
+        root.appendChild(statTextEl);
+
+        root.appendChild(el(svgNS, "text", {
+          x: panelX + panelW / 2, y: panelY + 154, "text-anchor": "middle",
+          "font-size": 11, "font-weight": 600, "font-family": fontSans, fill: "#64748b"
+        }, "Goal: 5:1 positive to negative"));
+      }
+
       function renderResultsCompositeSVG(blocks){
         const svgNS = "http://www.w3.org/2000/svg";
         const W = 800;
@@ -5662,11 +6188,19 @@
           measureCtx = measureCanvas.getContext("2d");
         } catch (_) {}
 
-        // Calculate heights and per-line Y positions: each block has its text lines + its chartSvg in original location
+        // Calculate heights, per-line Y positions, and right-side summary panel bounds for each block
         let totalH = pad;
         for (const block of blocks) {
           let lineY = pad + 18;
           block.lineYPositions = [];
+          let otrWholeFirstLineIdx = -1;
+          let otrWholeLastLineIdx = -1;
+          let otrSmallFirstLineIdx = -1;
+          let otrSmallLastLineIdx = -1;
+          let praiseFirstCompLineIdx = -1;
+          let praiseLastCompLineIdx = -1;
+          let activeSection = "";
+
           for (let i = 0; i < block.lines.length; i++) {
             const rawLine = block.lines[i];
             const lineStr = typeof rawLine === "string" ? rawLine : (rawLine && rawLine.text ? rawLine.text : "");
@@ -5674,6 +6208,21 @@
               block.lineYPositions.push(lineY);
               continue;
             }
+            if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:" || lineStr === "Five-Minute Increment Ratios:" || lineStr === "Notes:" || lineStr === "Engagement Check:") {
+              activeSection = lineStr;
+            } else if (rawLine && typeof rawLine === "object" && rawLine.sparkline) {
+              if (activeSection === "Whole Group:") {
+                if (otrWholeFirstLineIdx === -1) otrWholeFirstLineIdx = i;
+                otrWholeLastLineIdx = i;
+              } else if (activeSection === "Small Group:") {
+                if (otrSmallFirstLineIdx === -1) otrSmallFirstLineIdx = i;
+                otrSmallLastLineIdx = i;
+              } else if (activeSection === "Instructional Feedback:") {
+                if (praiseFirstCompLineIdx === -1) praiseFirstCompLineIdx = i;
+                praiseLastCompLineIdx = i;
+              }
+            }
+
             const isRatio = lineStr.startsWith("Opportunities to Respond per min") ||
                             lineStr.startsWith("Average Positive to Negative ratio:") ||
                             lineStr.includes("(ratio):");
@@ -5686,7 +6235,50 @@
               lineY += 25;
             }
           }
-          block.textBlockH = lineY + 14;
+
+          let maxPanelBottomLocalY = 0;
+          let wgPanelLocalY = -1;
+          let sgPanelLocalY = -1;
+          if (otrWholeFirstLineIdx !== -1 && otrWholeLastLineIdx !== -1) {
+            const midY = (block.lineYPositions[otrWholeFirstLineIdx] + block.lineYPositions[otrWholeLastLineIdx]) / 2;
+            wgPanelLocalY = Math.max(pad, midY - (155 / 2));
+            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, wgPanelLocalY + 155);
+          }
+          if (otrSmallFirstLineIdx !== -1 && otrSmallLastLineIdx !== -1) {
+            const midY = (block.lineYPositions[otrSmallFirstLineIdx] + block.lineYPositions[otrSmallLastLineIdx]) / 2;
+            let targetSgY = midY - (155 / 2);
+            if (wgPanelLocalY !== -1 && targetSgY < wgPanelLocalY + 155 + 10) {
+              targetSgY = wgPanelLocalY + 155 + 10;
+            }
+            sgPanelLocalY = Math.max(pad, targetSgY);
+            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, sgPanelLocalY + 155);
+          }
+          let praisePanelLocalY = -1;
+          if (praiseFirstCompLineIdx !== -1 && praiseLastCompLineIdx !== -1) {
+            const midY = (block.lineYPositions[praiseFirstCompLineIdx] + block.lineYPositions[praiseLastCompLineIdx]) / 2;
+            let targetPy = midY - (175 / 2);
+            if (sgPanelLocalY !== -1 && targetPy < sgPanelLocalY + 155 + 10) {
+              targetPy = sgPanelLocalY + 155 + 10;
+            } else if (wgPanelLocalY !== -1 && targetPy < wgPanelLocalY + 155 + 10) {
+              targetPy = wgPanelLocalY + 155 + 10;
+            }
+            praisePanelLocalY = Math.max(pad, targetPy);
+            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, praisePanelLocalY + 175);
+          }
+
+          block._panelMeta = {
+            otrWholeFirstLineIdx,
+            otrWholeLastLineIdx,
+            otrSmallFirstLineIdx,
+            otrSmallLastLineIdx,
+            praiseFirstCompLineIdx,
+            praiseLastCompLineIdx,
+            wgPanelLocalY,
+            sgPanelLocalY,
+            praisePanelLocalY
+          };
+
+          block.textBlockH = Math.max(lineY + 14, maxPanelBottomLocalY + 12);
           totalH += block.textBlockH;
           if (block.chartSvg) {
             block.chartH = Number(block.chartSvg.getAttribute("height")) || 465;
@@ -5706,6 +6298,24 @@
         let currentYOffset = 0;
 
         for (const block of blocks) {
+          const totalMinutes = Math.max(1, Math.ceil(Math.max(0, block.durationMs || 60000) / 60000));
+          const sparkX = 242;
+          const sparkW = Math.min(236, Math.max(96, totalMinutes * 34));
+          const colW = sparkW / totalMinutes;
+          const panelMaxSparkW = Math.min(236, Math.max(96, totalMinutes * 34));
+          const panelColW = panelMaxSparkW / totalMinutes;
+          const blockTransitions = (block.transitions || []).slice().sort((a, b) => a.tMs - b.tMs);
+
+          let maxSparkBinCount = 1;
+          for (const rawL of block.lines) {
+            if (rawL && typeof rawL === "object" && rawL.sparkline && Array.isArray(rawL.sparkline.bins)) {
+              for (const c of rawL.sparkline.bins) {
+                if (c > maxSparkBinCount) maxSparkBinCount = c;
+              }
+            }
+          }
+          const rowSparkUnitH = maxSparkBinCount <= 5 ? 3 : Math.max(1.5, 15 / maxSparkBinCount);
+
           // Identify notes lines range in this block
           let notesStartIdx = -1;
           let notesEndIdx = -1;
@@ -6116,6 +6726,9 @@
                 "font-weight": 700,
                 fill: "#0f172a"
               }, lineText));
+              if (lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "Instructional Feedback:") {
+                renderSparklineTimelineHeader(root, svgNS, sparkX, sparkW, colW, totalMinutes, yPos, fontSans);
+              }
               continue;
             }
 
@@ -6169,6 +6782,9 @@
               }
 
               root.appendChild(textEl);
+              if (lineItem && typeof lineItem === "object" && lineItem.sparkline) {
+                renderColumnSparkline(root, svgNS, lineItem.sparkline, sparkX, sparkW, colW, totalMinutes, yPos, rowSparkUnitH, blockTransitions);
+              }
               continue;
             }
 
@@ -6185,6 +6801,130 @@
               "font-weight": isTitle ? 700 : 500,
               fill: "rgba(0,0,0,.90)"
             }, lineText));
+          }
+
+          // Render right-side Total Column Sparkline Summary Panels (Whole Group, Small Group, Instructional Feedback Pyramid)
+          const pMeta = block._panelMeta || {};
+          const wgEvents = [];
+          const sgEvents = [];
+          const minuteWgEvents = Array.from({ length: totalMinutes }, () => []);
+          const minuteSgEvents = Array.from({ length: totalMinutes }, () => []);
+          const wholeCounts = new Array(totalMinutes).fill(0);
+          const smallCounts = new Array(totalMinutes).fill(0);
+
+          if (pMeta.wgPanelLocalY >= 0 || pMeta.sgPanelLocalY >= 0) {
+            for (const ev of (block.events || [])) {
+              if (ev.kind === "transition") continue;
+              const details = getOtrEventDetails(ev.kind);
+              const idx = Math.min(totalMinutes - 1, Math.max(0, Math.floor(Math.max(0, ev.tMs) / 60000)));
+              if (details.group === "whole") {
+                wgEvents.push(ev);
+                minuteWgEvents[idx].push(ev);
+                wholeCounts[idx] += 1;
+              } else if (details.group === "small") {
+                sgEvents.push(ev);
+                minuteSgEvents[idx].push(ev);
+                smallCounts[idx] += 1;
+              }
+            }
+          }
+
+          if (pMeta.wgPanelLocalY >= 0) {
+            renderTotalGroupPanel(root, svgNS, {
+              panelY: currentYOffset + pMeta.wgPanelLocalY,
+              fontSans,
+              totalMinutes,
+              colW: panelColW,
+              sparkW: panelMaxSparkW,
+              counts: wholeCounts,
+              minuteEvents: minuteWgEvents,
+              totalCount: wgEvents.length,
+              panelTitle: "TOTAL WHOLE GROUP OPPORTUNITIES TO RESPOND",
+              groupLabel: "Whole Group",
+              transitionEvents: blockTransitions
+            });
+          }
+
+          if (pMeta.sgPanelLocalY >= 0) {
+            renderTotalGroupPanel(root, svgNS, {
+              panelY: currentYOffset + pMeta.sgPanelLocalY,
+              fontSans,
+              totalMinutes,
+              colW: panelColW,
+              sparkW: panelMaxSparkW,
+              counts: smallCounts,
+              minuteEvents: minuteSgEvents,
+              totalCount: sgEvents.length,
+              panelTitle: "TOTAL SMALL GROUP OPPORTUNITIES TO RESPOND",
+              groupLabel: "Small Group",
+              transitionEvents: blockTransitions
+            });
+          }
+
+          if (pMeta.praisePanelLocalY >= 0) {
+            const praiseCompLines = block.lines.slice(pMeta.praiseFirstCompLineIdx, pMeta.praiseLastCompLineIdx + 1)
+              .filter(l => l && typeof l === "object" && l.sparkline);
+            const specificLine = praiseCompLines.find(l => l.text.trim().startsWith("Specific Praise:"));
+            const generalLine = praiseCompLines.find(l => l.text.trim().startsWith("General Praise:"));
+            const correctiveLine = praiseCompLines.find(l => l.text.trim().startsWith("Corrective Feedback:"));
+            const redirectLine = praiseCompLines.find(l => l.text.trim().startsWith("Redirective Statements:"));
+            const genCritLine = praiseCompLines.find(l => l.text.trim().startsWith("General Criticism:"));
+            const indCritLine = praiseCompLines.find(l => l.text.trim().startsWith("Individual Criticism:"));
+            const customPositiveLines = praiseCompLines.filter(l => {
+              const t = l.text.trim();
+              return !t.startsWith("Specific Praise:") &&
+                !t.startsWith("General Praise:") &&
+                !t.startsWith("Corrective Feedback:") &&
+                !t.startsWith("Redirective Statements:") &&
+                !t.startsWith("General Criticism:") &&
+                !t.startsWith("Individual Criticism:");
+            });
+
+            const posBins = new Array(totalMinutes).fill(0);
+            const negBins = new Array(totalMinutes).fill(0);
+            let totalPos = 0;
+            let totalNeg = 0;
+            const posLines = [specificLine, generalLine, correctiveLine, ...customPositiveLines].filter(Boolean);
+            const negLines = [redirectLine, genCritLine, indCritLine].filter(Boolean);
+            for (let m = 0; m < totalMinutes; m++) {
+              let pSum = 0;
+              for (const pl of posLines) pSum += ((pl.sparkline && pl.sparkline.bins && pl.sparkline.bins[m]) || 0);
+              posBins[m] = pSum;
+              totalPos += pSum;
+
+              let nSum = 0;
+              for (const nl of negLines) nSum += ((nl.sparkline && nl.sparkline.bins && nl.sparkline.bins[m]) || 0);
+              negBins[m] = nSum;
+              totalNeg += nSum;
+            }
+
+            const rawPraiseRatio = block.praiseRatioText || formatPraiseRatio(totalPos, totalNeg, block.durationMs);
+            const ratioParen = rawPraiseRatio.match(/\(([^)]+)\)/);
+            const ratioVal = ratioParen ? ratioParen[1] : rawPraiseRatio;
+            const ratioNum = parseFloat(ratioVal);
+            const praiseRatioColor = !isNaN(ratioNum) && ratioNum >= 5 ? "#16a34a" : "#dc2626";
+
+            renderTotalInstructionalFeedbackPyramidPanel(root, svgNS, {
+              panelY: currentYOffset + pMeta.praisePanelLocalY,
+              fontSans,
+              totalMinutes,
+              colW: panelColW,
+              sparkW: panelMaxSparkW,
+              posBins,
+              negBins,
+              totalPos,
+              totalNeg,
+              ratioVal,
+              praiseRatioColor,
+              specificLine,
+              generalLine,
+              correctiveLine,
+              customPositiveLines,
+              redirectLine,
+              genCritLine,
+              indCritLine,
+              transitionEvents: blockTransitions
+            });
           }
 
           currentYOffset += block.textBlockH;
@@ -6273,7 +7013,7 @@
           for (const cb of state.customOtrButtons) {
             const count = state.otrEvents.filter(e => e.kind === cb.id).length;
             if (customOtrTotals[cb.column]) {
-              customOtrTotals[cb.column].push({ label: cb.label, count });
+              customOtrTotals[cb.column].push({ id: cb.id, label: cb.label, count });
             }
           }
         }
@@ -6284,7 +7024,7 @@
         if (state.customPraiseButtons) {
           for (const cb of state.customPraiseButtons) {
             const count = state.otrEvents.filter(e => e.kind === cb.id).length;
-            customPraiseTotals.push({ label: cb.label, count });
+            customPraiseTotals.push({ id: cb.id, label: cb.label, count });
             totalCustomPraiseCount += count;
           }
         }
@@ -6420,7 +7160,15 @@
           });
           state.mode = oldStateMode;
           
-          sharedBlocks.push({ lines, chartSvg, durationMs, events: modeEvents });
+          sharedBlocks.push({
+            lines,
+            chartSvg,
+            durationMs,
+            events: modeEvents,
+            bins,
+            praiseRatioText: formatPraiseRatio(positivePraise, negativePraise, durationMs),
+            transitions: (state.otrEvents || []).filter(e => e.kind === "transition")
+          });
         }
 
         const resultsGraphicImg = document.getElementById("resultsGraphicImg");
@@ -6508,6 +7256,9 @@
               includePraise: isPraiseActive
           });
           sharedBlocks[0].durationMs = durationMs;
+          sharedBlocks[0].bins = bins;
+          sharedBlocks[0].praiseRatioText = formatPraiseRatio(positivePraise, negativePraise, durationMs);
+          sharedBlocks[0].transitions = (state.otrEvents || []).filter(e => e.kind === "transition");
           state.mode = oldStateMode;
         };
 
@@ -6735,8 +7486,8 @@
           if (!state.skipQuestions && state.allLessonElementsTaught === "No") {
             lines.push(row(["Observation Details", "If no, skipped items", (state.skippedLessonItems && state.skippedLessonItems.trim()) ? state.skippedLessonItems.trim() : "(None entered)"]));
           }
-          lines.push(row(["Observation Details", "Is there a regulation space in the classroom?", (!state.skipQuestions && state.regulationSpace) ? state.regulationSpace : "Skipped / Not Answered"]));
-          lines.push(row(["Observation Details", "Is there a graphic depicting the character trait of the month?", (!state.skipQuestions && state.characterTraitGraphic) ? state.characterTraitGraphic : "Skipped / Not Answered"]));
+          lines.push(row(["Character Strong Observations", "Is there a regulation space in the classroom?", (!state.skipSELObservations && state.regulationSpace) ? state.regulationSpace : "Skipped / Not Answered"]));
+          lines.push(row(["Character Strong Observations", "Is there a graphic depicting the character trait of the month?", (!state.skipSELObservations && state.characterTraitGraphic) ? state.characterTraitGraphic : "Skipped / Not Answered"]));
 
           const csPrompts = [
             "Educator models warm & respectful interactions",
