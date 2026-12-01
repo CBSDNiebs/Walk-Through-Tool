@@ -233,95 +233,103 @@
       border-radius:12px;
     }
 
-    /* OTR Buttons: Whole Group = Shades of Pure Violet/Purple, Small Group = Bright to Light Orange */
+    /* OTR & Instructional Feedback Buttons */
     .btn.otr{
       position:relative;
+      border:1px solid rgba(0,0,0,.12);
       color:#fff;
-      border-color:rgba(0,0,0,.20);
       min-height:56px;
       border-radius:12px;
       padding:12px 10px;
       font-size:14px;
-      font-weight:600;
-      text-shadow:0 1px 2px rgba(0,0,0,.40);
-      letter-spacing:.1px;
+      font-weight:700;
+      text-shadow:0 1px 2px rgba(0,0,0,.35);
+      transition:filter .12s ease, transform .08s ease, opacity .12s ease;
+    }
+    .btn.otr:hover:not(:disabled){
+      filter:brightness(1.06);
+    }
+    .btn.otr:active:not(:disabled){
+      transform:scale(0.985);
+      filter:brightness(0.96);
     }
     .btn.otr:disabled{opacity:.45;cursor:not-allowed;}
 
-    /* Whole Group Buttons (Pure Violet: softer pastel lavender bottom-left -> bold medium royal purple top-right, all white lettering) */
-    .btn.otr.otr-wg-tps{background:var(--otr-wg-tps); color:#fff;}
-    .btn.otr.otr-wg-choral{background:var(--otr-wg-choral); color:#fff;}
-    .btn.otr.otr-wg-cloze{background:var(--otr-wg-cloze); color:#fff;}
-    .btn.otr.otr-wg-whiteboard{background:var(--otr-wg-whiteboard); color:#fff;}
-    .btn.otr.otr-wg-written{background:var(--otr-wg-written); color:#fff;}
-    .btn.otr.otr-wg-nonverbal{background:var(--otr-wg-nonverbal); color:#fff;}
-    .btn.otr.otr-wg-groupdisc{background:var(--otr-wg-groupdisc); color:#fff;}
-    .btn.otr.otr-wg-teamshare{background:var(--otr-wg-teamshare); color:#fff;}
-    .btn.otr.otr-wg-precision{background:var(--otr-wg-precision); color:#fff;}
-    .btn.otr.otr-wg-elbow{background:var(--otr-wg-elbow); color:#fff;}
-    .btn.otr.otr-wg-warm{background:var(--otr-wg-warm); color:#fff;}
-    .btn.otr.otr-wg-cold{background:var(--otr-wg-cold); color:#fff;}
-    .btn.otr.otr-wg-volunteer{background:var(--otr-wg-volunteer); color:#fff;}
+    /* Whole Group Buttons */
+    .btn.otr.otr-wg-tps{background:var(--otr-wg-tps);}
+    .btn.otr.otr-wg-choral{background:var(--otr-wg-choral);}
+    .btn.otr.otr-wg-cloze{background:var(--otr-wg-cloze);}
+    .btn.otr.otr-wg-whiteboard{background:var(--otr-wg-whiteboard);}
+    .btn.otr.otr-wg-written{background:var(--otr-wg-written);}
+    .btn.otr.otr-wg-nonverbal{background:var(--otr-wg-nonverbal);}
+    .btn.otr.otr-wg-groupdisc{background:var(--otr-wg-groupdisc);}
+    .btn.otr.otr-wg-teamshare{background:var(--otr-wg-teamshare);}
+    .btn.otr.otr-wg-precision{background:var(--otr-wg-precision);}
+    .btn.otr.otr-wg-elbow{background:var(--otr-wg-elbow);}
+    .btn.otr.otr-wg-warm{background:var(--otr-wg-warm);}
+    .btn.otr.otr-wg-cold{background:var(--otr-wg-cold);}
+    .btn.otr.otr-wg-volunteer{background:var(--otr-wg-volunteer);}
 
-    /* Small Group Buttons (Bright-to-Light Orange: lighter apricot bottom-left -> bold bright orange top-right, all white lettering) */
-    .btn.otr.otr-sg-tps{background:var(--otr-sg-tps); color:#fff;}
-    .btn.otr.otr-sg-choral{background:var(--otr-sg-choral); color:#fff;}
-    .btn.otr.otr-sg-cloze{background:var(--otr-sg-cloze); color:#fff;}
-    .btn.otr.otr-sg-whiteboard{background:var(--otr-sg-whiteboard); color:#fff;}
-    .btn.otr.otr-sg-written{background:var(--otr-sg-written); color:#fff;}
-    .btn.otr.otr-sg-nonverbal{background:var(--otr-sg-nonverbal); color:#fff;}
-    .btn.otr.otr-sg-groupdisc{background:var(--otr-sg-groupdisc); color:#fff;}
-    .btn.otr.otr-sg-teamshare{background:var(--otr-sg-teamshare); color:#fff;}
-    .btn.otr.otr-sg-precision{background:var(--otr-sg-precision); color:#fff;}
-    .btn.otr.otr-sg-elbow{background:var(--otr-sg-elbow); color:#fff;}
-    .btn.otr.otr-sg-warm{background:var(--otr-sg-warm); color:#fff;}
-    .btn.otr.otr-sg-cold{background:var(--otr-sg-cold); color:#fff;}
-    .btn.otr.otr-sg-volunteer{background:var(--otr-sg-volunteer); color:#fff;}
+    /* Small Group Buttons */
+    .btn.otr.otr-sg-tps{background:var(--otr-sg-tps);}
+    .btn.otr.otr-sg-choral{background:var(--otr-sg-choral);}
+    .btn.otr.otr-sg-cloze{background:var(--otr-sg-cloze);}
+    .btn.otr.otr-sg-whiteboard{background:var(--otr-sg-whiteboard);}
+    .btn.otr.otr-sg-written{background:var(--otr-sg-written);}
+    .btn.otr.otr-sg-nonverbal{background:var(--otr-sg-nonverbal);}
+    .btn.otr.otr-sg-groupdisc{background:var(--otr-sg-groupdisc);}
+    .btn.otr.otr-sg-teamshare{background:var(--otr-sg-teamshare);}
+    .btn.otr.otr-sg-precision{background:var(--otr-sg-precision);}
+    .btn.otr.otr-sg-elbow{background:var(--otr-sg-elbow);}
+    .btn.otr.otr-sg-warm{background:var(--otr-sg-warm);}
+    .btn.otr.otr-sg-cold{background:var(--otr-sg-cold);}
+    .btn.otr.otr-sg-volunteer{background:var(--otr-sg-volunteer);}
 
-    /* One-On-One Buttons (Teal/Cyan shades; non-clickable options appear clearly disabled in uniform grey) */
-    .btn.otr.otr-ooo-tps{background:var(--otr-ooo-tps); color:#fff;}
-    .btn.otr.otr-ooo-choral{background:var(--otr-ooo-choral); color:#fff;}
-    .btn.otr.otr-ooo-cloze{background:var(--otr-ooo-cloze); color:#fff;}
-    .btn.otr.otr-ooo-written{background:var(--otr-ooo-written); color:#fff;}
-    .btn.otr.otr-ooo-nonverbal{background:var(--otr-ooo-nonverbal); color:#fff;}
-    .btn.otr.otr-ooo-precision{background:var(--otr-ooo-precision); color:#fff;}
-    .btn.otr.otr-ooo-warm{background:var(--otr-ooo-warm); color:#fff;}
-    .btn.otr.otr-ooo-cold{background:var(--otr-ooo-cold); color:#fff;}
-    .btn.otr.otr-ooo-volunteer{background:var(--otr-ooo-volunteer); color:#fff;}
+    /* One-On-One Buttons (clickable buttons teal shades; non-clickable options uniform grey) */
+    .btn.otr.otr-ooo-tps{background:var(--otr-ooo-tps);}
+    .btn.otr.otr-ooo-choral{background:var(--otr-ooo-choral);}
+    .btn.otr.otr-ooo-cloze{background:var(--otr-ooo-cloze);}
+    .btn.otr.otr-ooo-written{background:var(--otr-ooo-written);}
+    .btn.otr.otr-ooo-nonverbal{background:var(--otr-ooo-nonverbal);}
+    .btn.otr.otr-ooo-precision{background:var(--otr-ooo-precision);}
+    .btn.otr.otr-ooo-warm{background:var(--otr-ooo-warm);}
+    .btn.otr.otr-ooo-cold{background:var(--otr-ooo-cold);}
+    .btn.otr.otr-ooo-volunteer{background:var(--otr-ooo-volunteer);}
     .btn.otr.is-ooo-locked,
-    .btn.otr.is-ooo-locked:disabled{background:#9ca3af; border-color:rgba(0,0,0,.14); color:#fff; opacity:.45; filter:none; cursor:not-allowed;}
+    .btn.otr.is-ooo-locked:disabled{background:#9ca3af; border-color:rgba(0,0,0,.14); color:#ffffff; text-shadow:none; opacity:.45; filter:none; box-shadow:none; cursor:not-allowed;}
 
     /* Legacy class aliases */
-    .btn.otr.otr-choral{background:var(--otr-wg-choral); color:#fff;}
-    .btn.otr.otr-cloze{background:var(--otr-wg-cloze); color:#fff;}
-    .btn.otr.otr-whiteboard{background:var(--otr-wg-whiteboard); color:#fff;}
-    .btn.otr.otr-written{background:var(--otr-wg-written); color:#fff;}
-    .btn.otr.otr-nonverbal{background:var(--otr-wg-nonverbal); color:#fff;}
-    .btn.otr.otr-other-whole{background:var(--otr-wg-custom); color:#fff;}
-    .btn.otr.otr-group-disc{background:var(--otr-sg-groupdisc); color:#fff;}
-    .btn.otr.otr-team-share{background:var(--otr-sg-teamshare); color:#fff;}
-    .btn.otr.otr-other-small{background:var(--otr-sg-custom); color:#fff;}
-    .btn.otr.otr-precision{background:var(--otr-sg-precision); color:#fff;}
-    .btn.otr.otr-elbow{background:var(--otr-sg-elbow); color:#fff;}
-    .btn.otr.otr-warm{background:var(--otr-sg-warm); color:#fff;}
-    .btn.otr.otr-cold{background:var(--otr-sg-cold); color:#fff;}
-    .btn.otr.otr-volunteer{background:var(--otr-sg-volunteer); color:#fff;}
+    .btn.otr.otr-choral{background:var(--otr-choral);}
+    .btn.otr.otr-cloze{background:var(--otr-cloze);}
+    .btn.otr.otr-whiteboard{background:var(--otr-whiteboard);}
+    .btn.otr.otr-written{background:var(--otr-written);}
+    .btn.otr.otr-nonverbal{background:var(--otr-nonverbal);}
+    .btn.otr.otr-other-whole{background:var(--otr-other-whole);}
+    .btn.otr.otr-group-disc{background:var(--otr-group-disc);}
+    .btn.otr.otr-team-share{background:var(--otr-team-share);}
+    .btn.otr.otr-other-small{background:var(--otr-other-small);}
+    .btn.otr.otr-precision{background:var(--otr-precision);}
+    .btn.otr.otr-elbow{background:var(--otr-elbow);}
+    .btn.otr.otr-warm{background:var(--otr-warm);}
+    .btn.otr.otr-cold{background:var(--otr-cold);}
+    .btn.otr.otr-volunteer{background:var(--otr-volunteer);}
 
-    .btn.otr.specific{background:var(--praise-specific); color:#fff;}
-    .btn.otr.general{background:var(--praise-general); color:#fff;}
-    .btn.otr.corrective{background:var(--praise-corrective); color:#fff;}
-    .btn.otr.redirect{background:var(--praise-redirect); color:#fff;}
-    .btn.otr.gen-crit{background:var(--praise-gen-crit); color:#fff;}
-    .btn.otr.ind-crit{background:var(--praise-ind-crit); color:#fff;}
+    /* Instructional Feedback Buttons */
+    .btn.otr.specific{background:var(--praise-specific);}
+    .btn.otr.general{background:var(--praise-general);}
+    .btn.otr.corrective{background:var(--praise-corrective);}
+    .btn.otr.redirect{background:var(--praise-redirect);}
+    .btn.otr.gen-crit{background:var(--praise-gen-crit);}
+    .btn.otr.ind-crit{background:var(--praise-ind-crit);}
 
-    .btn.otr.struct-whole{background:var(--struct-whole); color:#0f172a; border-color:#64748b;}
-    .btn.otr.struct-small{background:var(--struct-small); color:#0f172a; border-color:#94a3b8;}
-    .btn.otr.struct-partners{background:var(--struct-partners); color:#0f172a; border-color:#cbd5e1;}
-    .btn.otr.struct-individual{background:var(--struct-individual); color:#0f172a; border-color:#cbd5e1;}
+    .btn.otr.struct-whole{background:var(--struct-whole); color:#0f172a; text-shadow:none; border-color:#64748b;}
+    .btn.otr.struct-small{background:var(--struct-small); color:#0f172a; text-shadow:none; border-color:#94a3b8;}
+    .btn.otr.struct-partners{background:var(--struct-partners); color:#0f172a; text-shadow:none; border-color:#cbd5e1;}
+    .btn.otr.struct-individual{background:var(--struct-individual); color:#0f172a; text-shadow:none; border-color:#cbd5e1;}
 
-    .btn.otr.otr-custom-whole{background:var(--otr-wg-custom); color:#fff;}
-    .btn.otr.otr-custom-small{background:var(--otr-sg-custom); color:#fff;}
-    .btn.otr.praise-custom{background:#0d9488; color:#ffffff; border-color:#0f766e;}
+    .btn.otr.otr-custom-whole{background:var(--otr-wg-custom);}
+    .btn.otr.otr-custom-small{background:var(--otr-sg-custom);}
+    .btn.otr.praise-custom{background:#14b8a6;}
 
     /* Add Buttons at bottom of OTR columns and Praise timer */
     .otr-add-container {
@@ -399,7 +407,7 @@
       height:18px;
       padding:0 4px;
       border-radius:999px;
-      background:rgba(0,0,0,0.32);
+      background:rgba(0,0,0,0.22);
       color:#ffffff;
       font-size:11px;
       font-weight:700;
@@ -409,14 +417,16 @@
       justify-content:center;
       pointer-events:none;
       user-select:none;
-      opacity:0.85;
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15);
+      opacity:0.9;
+      text-shadow:none;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22);
       transition:transform .15s ease, opacity .15s ease, background-color .15s ease;
     }
     .btn.otr .btn-badge.has-count{
       opacity:1;
       color:#ffffff;
-      background:rgba(0,0,0,0.48);
+      background:rgba(15,23,42,0.58);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.26);
     }
     .btn.otr .btn-badge.pulse{
       transform:scale(1.22);
@@ -523,25 +533,25 @@
     .timer-top-bar{
       display:flex;
       align-items:center;
-      justify-content:space-evenly;
-      gap:0;
+      justify-content:space-between;
+      gap:6px;
       margin-top:0;
-      padding:7px 0;
+      padding:5px 0;
     }
     .timer-right-group{
       margin-left:0;
       display:flex;
       align-items:center;
       justify-content:center;
-      gap:6px;
+      gap:5px;
       flex:0 0 auto;
       min-width:0;
     }
     .timer-top-bar .btn{
       flex:0 0 auto;
       width:auto;
-      min-height:46px;
-      height:46px;
+      min-height:48px;
+      height:48px;
       font-weight:700;
       font-size:14px;
       border-radius:12px;
@@ -552,16 +562,276 @@
       white-space:nowrap;
       box-shadow:0 2px 8px rgba(0,0,0,0.12);
     }
+    @keyframes sustainedStartBloom {
+      0% {
+        transform: scale(0.94, 0.92);
+        opacity: 0.72;
+      }
+      100% {
+        transform: scale(1.14, 1.30);
+        opacity: 0;
+      }
+    }
+    @keyframes sustainedAuraFlow {
+      0%, 100% {
+        transform: scale(0.96, 0.94);
+        opacity: 0.52;
+      }
+      50% {
+        transform: scale(1.06, 1.14);
+        opacity: 0.96;
+      }
+    }
+    @keyframes sustainedConcentricRipple {
+      0% {
+        transform: scale(0.98, 0.96);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.68;
+      }
+      56% {
+        opacity: 0.34;
+      }
+      100% {
+        transform: scale(1.13, 1.28);
+        opacity: 0;
+      }
+    }
+    @keyframes sustainedInnerBreath {
+      0%, 100% {
+        transform: scale(0.76);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.16);
+        opacity: 0.92;
+      }
+    }
+    @keyframes sustainedIconOuterWave {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.40;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.88;
+      }
+    }
+    @keyframes sustainedIconInnerWave {
+      0%, 100% {
+        transform: scale(0.88);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.10);
+        opacity: 1;
+      }
+    }
+    .timer-top-bar #sustainedActivityBtn,
+    .timer-top-bar .sustained-dock-btn{
+      position:relative;
+      z-index:1;
+      isolation:isolate;
+      overflow:visible;
+      flex:1.2 1 0;
+      min-width:0;
+      max-width:124px;
+      height:48px;
+      min-height:48px;
+      padding:3px 6px;
+      font-size:9.5px;
+      font-weight:700 !important;
+      border-radius:12px !important;
+      background:transparent !important;
+      color:#0f172a;
+      border:none !important;
+      box-shadow:none !important;
+      display:inline-flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
+      line-height:1.05;
+      text-align:center;
+      white-space:normal;
+      cursor:pointer;
+      transition:color 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-ambient-layer{
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      pointer-events:none;
+      z-index:0;
+      opacity:0;
+      transform:scale(0.94);
+      transition:opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-ambient-layer{
+      opacity:1;
+      transform:scale(1);
+      transition:opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.40s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timer-top-bar .sustained-dock-btn.is-fading .sustained-ambient-layer{
+      opacity:0;
+      transform:scale(0.97);
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-aura{
+      position:absolute;
+      inset:-7px;
+      border-radius:18px;
+      background:radial-gradient(ellipse at center, rgba(20, 184, 166, 0.28) 0%, rgba(45, 212, 191, 0.15) 48%, rgba(20, 184, 166, 0) 76%);
+      filter:blur(5px);
+      will-change:transform, opacity;
+      opacity:0;
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-ripple{
+      position:absolute;
+      inset:-1px;
+      border-radius:13px;
+      border:1.5px solid rgba(20, 184, 166, 0.36);
+      background:radial-gradient(ellipse at center, rgba(20, 184, 166, 0.03) 56%, rgba(20, 184, 166, 0.13) 100%);
+      opacity:0;
+      will-change:transform, opacity;
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-bloom-ring{
+      position:absolute;
+      inset:-1px;
+      border-radius:13px;
+      border:1.5px solid rgba(45, 212, 191, 0.44);
+      background:radial-gradient(ellipse at center, rgba(45, 212, 191, 0.12) 0%, rgba(20, 184, 166, 0.04) 65%, transparent 100%);
+      opacity:0;
+      will-change:transform, opacity;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-aura,
+    .timer-top-bar .sustained-dock-btn.is-fading .sustained-aura{
+      animation:sustainedAuraFlow 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-ripple-1,
+    .timer-top-bar .sustained-dock-btn.is-fading .sustained-ripple-1{
+      animation:sustainedConcentricRipple 4.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-ripple-2,
+    .timer-top-bar .sustained-dock-btn.is-fading .sustained-ripple-2{
+      animation:sustainedConcentricRipple 4.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) -2.3s infinite;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-bloom-ring{
+      animation:sustainedStartBloom 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-btn-face{
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:1;
+      background:rgba(255,255,255,0.45);
+      border:1px solid rgba(15,23,42,0.14);
+      box-shadow:0 1px 4px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.72);
+      transition:background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-inner-glow{
+      position:absolute;
+      inset:-38%;
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.30) 0%, rgba(20, 184, 166, 0.15) 45%, rgba(20, 184, 166, 0) 74%);
+      opacity:0;
+      will-change:transform, opacity;
+      transition:opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-btn-face{
+      background:rgba(20, 184, 166, 0.13);
+      border-color:rgba(20, 184, 166, 0.42);
+      box-shadow:0 2px 10px rgba(20, 184, 166, 0.14), inset 0 1px 0 rgba(255,255,255,0.68);
+      transition-duration:0.32s;
+      transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-inner-glow{
+      opacity:1;
+      animation:sustainedInnerBreath 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      transition:opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timer-top-bar .sustained-dock-btn.is-fading .sustained-inner-glow{
+      opacity:0;
+      animation:sustainedInnerBreath 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+    .timer-top-bar .sustained-dock-btn .dock-btn-label{
+      position:relative;
+      z-index:2;
+      white-space:normal;
+      line-height:1.05;
+      overflow-wrap:break-word;
+    }
+    .timer-top-bar .sustained-dock-btn svg{
+      position:relative;
+      z-index:2;
+      display:block;
+      flex-shrink:0;
+    }
+    .timer-top-bar .sustained-dock-btn .sustained-icon-outer,
+    .timer-top-bar .sustained-dock-btn .sustained-icon-inner{
+      transform-origin:12px 12px;
+      will-change:transform, opacity;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-icon-outer{
+      animation:sustainedIconOuterWave 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-icon-inner{
+      animation:sustainedIconInnerWave 4.6s cubic-bezier(0.37, 0, 0.63, 1) -0.35s infinite;
+    }
+    .timer-top-bar .sustained-dock-btn:hover:not(:disabled):not(.is-pulsing) .sustained-btn-face{
+      background:rgba(20, 184, 166, 0.10);
+      border-color:rgba(20, 184, 166, 0.28);
+      transition-duration:0.18s;
+    }
+    .timer-top-bar .sustained-dock-btn:active:not(:disabled){
+      transform:scale(0.965);
+    }
+    .timer-top-bar .sustained-dock-btn.is-pulsing{
+      color:#0f766e !important;
+    }
+    .timer-top-bar .sustained-dock-btn:disabled{
+      color:rgba(15,23,42,0.35);
+      opacity:1 !important;
+      cursor:not-allowed;
+    }
+    .timer-top-bar .sustained-dock-btn:disabled .sustained-btn-face{
+      background:rgba(255,255,255,0.22);
+      border-color:rgba(15,23,42,0.08);
+      box-shadow:none;
+    }
+    .timer-top-bar .sustained-dock-btn.is-paused-active:disabled{
+      color:rgba(15, 118, 110, 0.72);
+    }
+    .timer-top-bar .sustained-dock-btn.is-paused-active:disabled .sustained-btn-face{
+      background:rgba(20, 184, 166, 0.14);
+      border-color:rgba(20, 184, 166, 0.34);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-aura,
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-ripple,
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-bloom-ring,
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-inner-glow,
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-icon-outer,
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-icon-inner {
+        animation: none !important;
+      }
+      .timer-top-bar .sustained-dock-btn.is-pulsing .sustained-aura {
+        opacity: 0.75;
+      }
+    }
     .timer-top-bar #transitionBtn,
     .timer-top-bar .transition-dock-btn{
       position:relative;
-      flex:0 0 148px;
-      width:148px;
+      flex:0.95 1 0;
+      width:auto;
+      max-width:104px;
       min-width:0;
-      height:46px;
-      min-height:46px;
-      padding:4px 12px;
-      font-size:11.5px;
+      height:48px;
+      min-height:48px;
+      padding:4px 8px;
+      font-size:11px;
       font-weight:700 !important;
       border-radius:12px !important;
       background:rgba(255,255,255,0.45) !important;
@@ -1183,8 +1453,8 @@
       flex: 1;
     }
 
-    #startBtn{flex:0 0 56px;width:56px;min-width:56px;min-height:46px;height:46px;border-radius:12px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
-    #stopBtn{flex:0 0 56px;width:56px;min-width:56px;min-height:46px;height:46px;border-radius:12px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
+    #startBtn{flex:0 0 48px;width:48px;min-width:48px;min-height:48px;height:48px;border-radius:12px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
+    #stopBtn{flex:0 0 48px;width:48px;min-width:48px;min-height:48px;height:48px;border-radius:12px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
     #startBtn svg,#stopBtn svg{display:block;flex-shrink:0;}
 
     .notes-input {
@@ -1321,6 +1591,22 @@
     }
     .welcome-toggle-row.is-toggle-off .welcome-toggle-name {
       color: #64748b;
+    }
+    .welcome-group-toggle-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .welcome-group-toggle-container .apple-segmented-control {
+      width: 100%;
+      max-width: 100%;
+      background: rgba(226, 232, 240, 0.85);
+    }
+    @media (max-width: 400px) {
+      .apple-segment {
+        padding: 4px 5px;
+        font-size: 11.5px;
+      }
     }
 
     .fineprint{
@@ -1653,29 +1939,46 @@
       }
     }
     @media (max-width: 440px) {
+      .timer-top-bar {
+        gap: 4px;
+      }
       .timer-right-group {
         gap: 4px;
       }
       #startBtn,
       #stopBtn {
-        flex: 0 0 42px;
-        width: 42px;
-        min-width: 42px;
+        flex: 0 0 38px;
+        width: 38px;
+        min-width: 38px;
+        min-height: 46px;
+        height: 46px;
       }
       .timer-top-bar .stat {
-        min-width: 84px;
-        padding: 4px 7px;
+        min-width: 74px;
+        height: 46px;
+        min-height: 46px;
+        padding: 4px 6px;
       }
       .timer-top-bar .value {
-        font-size: 16.5px;
+        font-size: 15px;
+      }
+      .timer-top-bar #sustainedActivityBtn,
+      .timer-top-bar .sustained-dock-btn {
+        flex: 1.25 1 0;
+        min-width: 0;
+        height: 46px;
+        min-height: 46px;
+        padding: 3px 4px;
+        font-size: 8.8px;
       }
       .timer-top-bar #transitionBtn,
       .timer-top-bar .transition-dock-btn {
-        flex: 0 0 116px;
-        width: 116px;
+        flex: 0.9 1 0;
         min-width: 0;
-        padding: 4px 6px;
-        font-size: 11px;
+        height: 46px;
+        min-height: 46px;
+        padding: 4px 4px;
+        font-size: 10px;
       }
     }
     @media (max-width: 400px) {
@@ -2100,6 +2403,14 @@
               </span>
             </button>
           </div>
+          <!-- Apple-style Whole Group / Small Group / One-On-One Toggle for Instructional Feedback -->
+          <div id="praiseGroupToggleContainer" class="otr-group-toggle-container" style="display: none;">
+            <div class="apple-segmented-control" role="tablist" aria-label="Instructional Feedback Group Mode">
+              <button type="button" id="praiseToggleWholeGroupBtn" class="apple-segment is-active" role="tab" aria-selected="true">Whole Group</button>
+              <button type="button" id="praiseToggleSmallGroupBtn" class="apple-segment" role="tab" aria-selected="false">Small Group</button>
+              <button type="button" id="praiseToggleOneOnOneBtn" class="apple-segment" role="tab" aria-selected="false">One-On-One</button>
+            </div>
+          </div>
           <div id="praiseButtons" class="otrRow" style="display: none; grid-template-columns: 1fr 1fr; gap: 6px;" aria-label="Instructional Feedback buttons">
             <!-- Row 1: Corrective Feedback (Left) | Redirective Statements (Right) -->
             <button id="praiseCorrectiveBtn" class="btn otr corrective" type="button" disabled>Corrective Feedback<span class="btn-badge" id="badge-praiseCorrective" aria-hidden="true">0</span></button>
@@ -2122,6 +2433,7 @@
     <div id="runBottomDock" class="run-bottom-dock" aria-label="Pinned timer and navigation controls">
       <div class="run-bottom-dock-inner">
         <section class="run-dock-card timer-top-bar" aria-label="Timer and controls">
+          <button id="sustainedActivityBtn" class="btn sustained-dock-btn" type="button" disabled aria-pressed="false"><span class="sustained-ambient-layer" aria-hidden="true"><span class="sustained-aura"></span><span class="sustained-ripple sustained-ripple-1"></span><span class="sustained-ripple sustained-ripple-2"></span><span class="sustained-bloom-ring"></span></span><span class="sustained-btn-face" aria-hidden="true"><span class="sustained-inner-glow"></span></span><svg class="sustained-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="sustained-icon-outer" cx="12" cy="12" r="9" stroke-opacity="0.45"/><circle class="sustained-icon-inner" cx="12" cy="12" r="4.5"/></svg><span class="dock-btn-label">Sustained Student Activity</span></button>
           <button id="transitionBtn" class="btn transition-dock-btn" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg><span class="dock-btn-label">Transition</span><span class="btn-badge" id="badge-transition" aria-hidden="true">0</span></button>
           <div class="timer-right-group">
             <button id="startBtn" class="btn start" type="button" aria-label="Start"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></button>
@@ -2192,6 +2504,13 @@
                 <span class="apple-switch-thumb"></span>
               </span>
             </button>
+          </div>
+        </div>
+        <div id="welcomeGroupToggleContainer" class="welcome-group-toggle-container">
+          <div class="apple-segmented-control" role="tablist" aria-label="Initial Group Setting">
+            <button type="button" id="welcomeToggleWholeGroupBtn" class="apple-segment is-active" role="tab" aria-selected="true">Whole Group</button>
+            <button type="button" id="welcomeToggleSmallGroupBtn" class="apple-segment" role="tab" aria-selected="false">Small Group</button>
+            <button type="button" id="welcomeToggleOneOnOneBtn" class="apple-segment" role="tab" aria-selected="false">One-On-One</button>
           </div>
         </div>
         <button id="welcomeContinueBtn" class="btn primary" type="button" disabled>Continue</button>
@@ -2270,6 +2589,7 @@
         startWall: null,
         stopWall: null,
         otrEvents: [],
+        sustainedActivityIntervals: [],
         engagementChecks: [],
         engagementPopupsShown: {},
         praiseRatings: [null, null, null, null, null, null],
@@ -2308,6 +2628,7 @@
         state.stopWall = null;
         state.activeOtrGroup = "whole";
         state.otrEvents = [];
+        state.sustainedActivityIntervals = [];
         state.customOtrButtons = [];
         state.customPraiseButtons = [];
         state.notes = "";
@@ -3115,6 +3436,13 @@
         const toggleWholeGroupBtn = document.getElementById("toggleWholeGroupBtn");
         const toggleSmallGroupBtn = document.getElementById("toggleSmallGroupBtn");
         const toggleOneOnOneBtn = document.getElementById("toggleOneOnOneBtn");
+        const praiseGroupToggleContainer = document.getElementById("praiseGroupToggleContainer");
+        const praiseToggleWholeGroupBtn = document.getElementById("praiseToggleWholeGroupBtn");
+        const praiseToggleSmallGroupBtn = document.getElementById("praiseToggleSmallGroupBtn");
+        const praiseToggleOneOnOneBtn = document.getElementById("praiseToggleOneOnOneBtn");
+        const welcomeToggleWholeGroupBtn = document.getElementById("welcomeToggleWholeGroupBtn");
+        const welcomeToggleSmallGroupBtn = document.getElementById("welcomeToggleSmallGroupBtn");
+        const welcomeToggleOneOnOneBtn = document.getElementById("welcomeToggleOneOnOneBtn");
         const otrButtonsWrapper = document.getElementById("otrButtonsWrapper");
         const otrWholeGroupView = document.getElementById("otrWholeGroupView");
         const otrSmallGroupView = document.getElementById("otrSmallGroupView");
@@ -3130,6 +3458,7 @@
         const welcomeSelToggleBtn = document.getElementById("welcomeSelToggleBtn");
 
         function setOtrGroupView(group, recordEvent = false) {
+          const prevGroup = state.activeOtrGroup || "whole";
           state.activeOtrGroup = group;
           if (toggleWholeGroupBtn) {
             toggleWholeGroupBtn.classList.toggle("is-active", group === "whole");
@@ -3143,6 +3472,30 @@
             toggleOneOnOneBtn.classList.toggle("is-active", group === "oneOnOne");
             toggleOneOnOneBtn.setAttribute("aria-selected", group === "oneOnOne" ? "true" : "false");
           }
+          if (praiseToggleWholeGroupBtn) {
+            praiseToggleWholeGroupBtn.classList.toggle("is-active", group === "whole");
+            praiseToggleWholeGroupBtn.setAttribute("aria-selected", group === "whole" ? "true" : "false");
+          }
+          if (praiseToggleSmallGroupBtn) {
+            praiseToggleSmallGroupBtn.classList.toggle("is-active", group === "small");
+            praiseToggleSmallGroupBtn.setAttribute("aria-selected", group === "small" ? "true" : "false");
+          }
+          if (praiseToggleOneOnOneBtn) {
+            praiseToggleOneOnOneBtn.classList.toggle("is-active", group === "oneOnOne");
+            praiseToggleOneOnOneBtn.setAttribute("aria-selected", group === "oneOnOne" ? "true" : "false");
+          }
+          if (welcomeToggleWholeGroupBtn) {
+            welcomeToggleWholeGroupBtn.classList.toggle("is-active", group === "whole");
+            welcomeToggleWholeGroupBtn.setAttribute("aria-selected", group === "whole" ? "true" : "false");
+          }
+          if (welcomeToggleSmallGroupBtn) {
+            welcomeToggleSmallGroupBtn.classList.toggle("is-active", group === "small");
+            welcomeToggleSmallGroupBtn.setAttribute("aria-selected", group === "small" ? "true" : "false");
+          }
+          if (welcomeToggleOneOnOneBtn) {
+            welcomeToggleOneOnOneBtn.classList.toggle("is-active", group === "oneOnOne");
+            welcomeToggleOneOnOneBtn.setAttribute("aria-selected", group === "oneOnOne" ? "true" : "false");
+          }
           if (otrWholeGroupView) {
             otrWholeGroupView.style.display = group === "whole" ? "grid" : "none";
           }
@@ -3152,12 +3505,8 @@
           if (otrOneOnOneView) {
             otrOneOnOneView.style.display = group === "oneOnOne" ? "grid" : "none";
           }
-          if (recordEvent && state.startedAt !== null && state.stoppedAt === null) {
-            const tMs = performance.now() - state.startedAt;
-            const structKind = group === "whole" ? "structWhole" : (group === "small" ? "structSmall" : "structIndividual");
-            state.otrEvents.push({ tMs, kind: structKind });
-            updateUndoBtn();
-            updateButtonBadges();
+          if (recordEvent && group !== prevGroup && state.startedAt !== null && state.stoppedAt === null) {
+            doOtr("transition");
           }
         }
 
@@ -3169,6 +3518,24 @@
         }
         if (toggleOneOnOneBtn) {
           toggleOneOnOneBtn.addEventListener("click", () => setOtrGroupView("oneOnOne", true));
+        }
+        if (praiseToggleWholeGroupBtn) {
+          praiseToggleWholeGroupBtn.addEventListener("click", () => setOtrGroupView("whole", true));
+        }
+        if (praiseToggleSmallGroupBtn) {
+          praiseToggleSmallGroupBtn.addEventListener("click", () => setOtrGroupView("small", true));
+        }
+        if (praiseToggleOneOnOneBtn) {
+          praiseToggleOneOnOneBtn.addEventListener("click", () => setOtrGroupView("oneOnOne", true));
+        }
+        if (welcomeToggleWholeGroupBtn) {
+          welcomeToggleWholeGroupBtn.addEventListener("click", () => setOtrGroupView("whole", false));
+        }
+        if (welcomeToggleSmallGroupBtn) {
+          welcomeToggleSmallGroupBtn.addEventListener("click", () => setOtrGroupView("small", false));
+        }
+        if (welcomeToggleOneOnOneBtn) {
+          welcomeToggleOneOnOneBtn.addEventListener("click", () => setOtrGroupView("oneOnOne", false));
         }
 
         if (state.mode === "Praise") {
@@ -3189,7 +3556,9 @@
             praiseSubLabel.style.display = "inline-block";
             praiseSubLabel.textContent = "Instructional Feedback";
           }
+          if (praiseGroupToggleContainer) praiseGroupToggleContainer.style.display = "flex";
           if (praiseButtons) praiseButtons.style.display = "grid";
+          setOtrGroupView(state.activeOtrGroup || "whole", false);
         } else if (state.mode === "All") {
           // On OTR and ALL timers, remove separate lesson structure buttons; data is automatically collected from OTR mode/actions
           if (structContainer) structContainer.style.display = "none";
@@ -3227,6 +3596,7 @@
           
           if (praiseContainer) praiseContainer.style.display = "none";
           if (praiseSubLabel) praiseSubLabel.style.display = "none";
+          if (praiseGroupToggleContainer) praiseGroupToggleContainer.style.display = "none";
           if (praiseButtons) praiseButtons.style.display = "none";
         }
 
@@ -3241,6 +3611,9 @@
             if (praiseContainer) praiseContainer.classList.remove("is-toggle-off");
             if (otrHeaderRow) otrHeaderRow.style.marginBottom = "6px";
             if (praiseHeaderRow) praiseHeaderRow.style.marginBottom = "6px";
+            if (praiseGroupToggleContainer) {
+              praiseGroupToggleContainer.style.display = state.mode === "Praise" ? "flex" : "none";
+            }
             return;
           }
 
@@ -3294,13 +3667,18 @@
               toggleAllSelBtn.setAttribute("aria-checked", "true");
               toggleAllSelBtn.setAttribute("title", "Instructional Feedback");
               if (praiseHeaderRow) praiseHeaderRow.style.marginBottom = "6px";
+              if (praiseGroupToggleContainer) {
+                praiseGroupToggleContainer.style.display = !state.allIncludeOtr ? "flex" : "none";
+              }
               if (praiseButtons) praiseButtons.style.display = "grid";
+              setOtrGroupView(state.activeOtrGroup || "whole", false);
             } else {
               toggleAllSelBtn.classList.remove("is-on");
               toggleAllSelBtn.classList.add("is-off");
               toggleAllSelBtn.setAttribute("aria-checked", "false");
               toggleAllSelBtn.setAttribute("title", "Instructional Feedback");
               if (praiseHeaderRow) praiseHeaderRow.style.marginBottom = "0px";
+              if (praiseGroupToggleContainer) praiseGroupToggleContainer.style.display = "none";
               if (praiseButtons) praiseButtons.style.display = "none";
             }
           }
@@ -3431,6 +3809,7 @@
             welcomeEducatorInput.value = prefill ? (state.educatorName || "") : "";
           }
           updateAllTogglesUI();
+          setOtrGroupView(state.activeOtrGroup || "whole", false);
           updateWelcomeContinueEnabled();
           welcomeModal.style.display = "flex";
           setTimeout(() => {
@@ -3542,7 +3921,62 @@
           });
         }
 
+        const sustainedActivityBtn = document.getElementById("sustainedActivityBtn");
+        let sustainedFadeTimer = null;
+
+        function isSustainedActivityActive() {
+          const list = state.sustainedActivityIntervals || [];
+          const last = list[list.length - 1];
+          return !!(last && last.endMs === null);
+        }
+
+        function updateSustainedActivityBtnUI() {
+          if (!sustainedActivityBtn) return;
+          const isActive = isSustainedActivityActive();
+          const isRunning = state.startedAt !== null && state.stoppedAt === null;
+          const isPaused = state.startedAt !== null && state.stoppedAt !== null;
+          const shouldPulse = isActive && isRunning;
+          const wasPulsing = sustainedActivityBtn.classList.contains("is-pulsing");
+          sustainedActivityBtn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          if (shouldPulse) {
+            if (sustainedFadeTimer) {
+              clearTimeout(sustainedFadeTimer);
+              sustainedFadeTimer = null;
+            }
+            sustainedActivityBtn.classList.remove("is-fading");
+            sustainedActivityBtn.classList.add("is-pulsing");
+          } else {
+            sustainedActivityBtn.classList.remove("is-pulsing");
+            if (wasPulsing) {
+              sustainedActivityBtn.classList.add("is-fading");
+              if (sustainedFadeTimer) clearTimeout(sustainedFadeTimer);
+              sustainedFadeTimer = setTimeout(() => {
+                sustainedActivityBtn.classList.remove("is-fading");
+                sustainedFadeTimer = null;
+              }, 900);
+            }
+          }
+          sustainedActivityBtn.classList.toggle("is-paused-active", isActive && isPaused);
+          sustainedActivityBtn.disabled = !isRunning;
+        }
+
+        function toggleSustainedActivity() {
+          if (state.startedAt === null || state.stoppedAt !== null) return;
+          const tMs = Math.max(0, performance.now() - state.startedAt);
+          if (!Array.isArray(state.sustainedActivityIntervals)) {
+            state.sustainedActivityIntervals = [];
+          }
+          if (isSustainedActivityActive()) {
+            const last = state.sustainedActivityIntervals[state.sustainedActivityIntervals.length - 1];
+            last.endMs = Math.max(last.startMs, tMs);
+          } else {
+            state.sustainedActivityIntervals.push({ startMs: tMs, endMs: null });
+          }
+          updateSustainedActivityBtnUI();
+        }
+
         function setOtrEnabled(on){
+          updateSustainedActivityBtnUI();
           if (transitionBtn) transitionBtn.disabled = !on;
           if (structWholeBtn) structWholeBtn.disabled = !on;
           if (structSmallBtn) structSmallBtn.disabled = !on;
@@ -3789,10 +4223,21 @@
           updateUI();
         }
 
+        function isInstructionalFeedbackKind(kind) {
+          if (["specific", "general", "corrective", "redirect", "genCrit", "indCrit"].includes(kind)) {
+            return true;
+          }
+          return !!(state.customPraiseButtons && state.customPraiseButtons.some(c => c.id === kind));
+        }
+
         function doOtr(kind){
           if (state.startedAt === null || state.stoppedAt !== null) return;
           const tMs = performance.now() - state.startedAt;
-          state.otrEvents.push({ tMs, kind });
+          const ev = { tMs, kind };
+          if (isInstructionalFeedbackKind(kind)) {
+            ev.group = state.activeOtrGroup || "whole";
+          }
+          state.otrEvents.push(ev);
           updateUndoBtn();
           updateButtonBadges(kind);
           setOtrEnabled(true);
@@ -3805,12 +4250,11 @@
           if (timerNotes) {
             state.notes = domToFormattedText(timerNotes);
           }
+          state.stoppedAt = performance.now();
+          state.stopWall = new Date();
           setOtrEnabled(false);
           stopBtn.disabled = true;
           startBtn.disabled = false;
-
-          state.stoppedAt = performance.now();
-          state.stopWall = new Date();
           updateUndoBtn();
 
           clearTimers();
@@ -3829,6 +4273,7 @@
 
         undoBtn.addEventListener("click", doUndo);
         startBtn.addEventListener("click", doStart);
+        if (sustainedActivityBtn) sustainedActivityBtn.addEventListener("click", toggleSustainedActivity);
         if (transitionBtn) transitionBtn.addEventListener("click", () => doOtr("transition"));
         if (nextBtn) nextBtn.addEventListener("click", doNext);
         if (structWholeBtn) structWholeBtn.addEventListener("click", () => doOtr("structWhole"));
@@ -4098,7 +4543,34 @@
           corrective: new Array(minutes).fill(0),
           redirect: new Array(minutes).fill(0),
           genCrit: new Array(minutes).fill(0),
-          indCrit: new Array(minutes).fill(0)
+          indCrit: new Array(minutes).fill(0),
+
+          praiseByGroup: {
+            whole: {
+              specific: new Array(minutes).fill(0),
+              general: new Array(minutes).fill(0),
+              corrective: new Array(minutes).fill(0),
+              redirect: new Array(minutes).fill(0),
+              genCrit: new Array(minutes).fill(0),
+              indCrit: new Array(minutes).fill(0)
+            },
+            small: {
+              specific: new Array(minutes).fill(0),
+              general: new Array(minutes).fill(0),
+              corrective: new Array(minutes).fill(0),
+              redirect: new Array(minutes).fill(0),
+              genCrit: new Array(minutes).fill(0),
+              indCrit: new Array(minutes).fill(0)
+            },
+            oneOnOne: {
+              specific: new Array(minutes).fill(0),
+              general: new Array(minutes).fill(0),
+              corrective: new Array(minutes).fill(0),
+              redirect: new Array(minutes).fill(0),
+              genCrit: new Array(minutes).fill(0),
+              indCrit: new Array(minutes).fill(0)
+            }
+          }
         };
 
         if (state.customOtrButtons && state.customOtrButtons.length > 0) {
@@ -4109,6 +4581,9 @@
         if (state.customPraiseButtons && state.customPraiseButtons.length > 0) {
           for (const cb of state.customPraiseButtons) {
             bins[cb.id] = new Array(minutes).fill(0);
+            bins.praiseByGroup.whole[cb.id] = new Array(minutes).fill(0);
+            bins.praiseByGroup.small[cb.id] = new Array(minutes).fill(0);
+            bins.praiseByGroup.oneOnOne[cb.id] = new Array(minutes).fill(0);
           }
         }
 
@@ -4169,20 +4644,24 @@
             }
           }
 
+          const praiseGroupKey = (e.group === "small" || e.group === "oneOnOne") ? e.group : "whole";
+
           if (state.customPraiseButtons && state.customPraiseButtons.length > 0) {
             const cb = state.customPraiseButtons.find(c => c.id === e.kind);
             if (cb) {
               if (!bins[cb.id]) bins[cb.id] = new Array(minutes).fill(0);
               bins[cb.id][idx] += 1;
+              if (!bins.praiseByGroup[praiseGroupKey][cb.id]) bins.praiseByGroup[praiseGroupKey][cb.id] = new Array(minutes).fill(0);
+              bins.praiseByGroup[praiseGroupKey][cb.id][idx] += 1;
             }
           }
           
-          if (e.kind === "specific") bins.specific[idx] += 1;
-          if (e.kind === "general") bins.general[idx] += 1;
-          if (e.kind === "corrective") bins.corrective[idx] += 1;
-          if (e.kind === "redirect") bins.redirect[idx] += 1;
-          if (e.kind === "genCrit") bins.genCrit[idx] += 1;
-          if (e.kind === "indCrit") bins.indCrit[idx] += 1;
+          if (e.kind === "specific") { bins.specific[idx] += 1; bins.praiseByGroup[praiseGroupKey].specific[idx] += 1; }
+          if (e.kind === "general") { bins.general[idx] += 1; bins.praiseByGroup[praiseGroupKey].general[idx] += 1; }
+          if (e.kind === "corrective") { bins.corrective[idx] += 1; bins.praiseByGroup[praiseGroupKey].corrective[idx] += 1; }
+          if (e.kind === "redirect") { bins.redirect[idx] += 1; bins.praiseByGroup[praiseGroupKey].redirect[idx] += 1; }
+          if (e.kind === "genCrit") { bins.genCrit[idx] += 1; bins.praiseByGroup[praiseGroupKey].genCrit[idx] += 1; }
+          if (e.kind === "indCrit") { bins.indCrit[idx] += 1; bins.praiseByGroup[praiseGroupKey].indCrit[idx] += 1; }
         }
 
         return bins;
@@ -5429,7 +5908,23 @@
         if (cur) targetLines.push(cur);
       }
 
-      function buildResultsLines({ educator, recordedOn, recordedFrom, durationMs, structWhole, structSmall, structPartners, structIndividual, wholeOtr, smallOtr, oneOnOneOtr, customOtrTotals, customPraiseTotals, specific, general, corrective, redirect, genCrit, indCrit, otrTotal, ratioText, otrRatioText, praiseRatioText, lessonTargetPosted, curriculaMaterialsUsed, lessonReadBefore, groupsStructured, allLessonElementsTaught, skippedLessonItems, regulationSpace, characterTraitGraphic, notes, engagementChecks, praiseRatings, skipSELObservations, skipQuestions, isSubsequentBlock, bins, events = [], includeOtr = true, includePraise = true }){
+      function getResolvedSustainedIntervals(durationMs) {
+        const dur = Math.max(0, durationMs || 0);
+        return (state.sustainedActivityIntervals || [])
+          .map((iv) => {
+            const startMs = Math.max(0, Math.min(dur, iv.startMs || 0));
+            const rawEnd = (iv.endMs !== null && iv.endMs !== undefined) ? iv.endMs : dur;
+            const endMs = Math.max(startMs, Math.min(dur, rawEnd));
+            return {
+              startMs,
+              endMs,
+              durationMs: Math.max(0, endMs - startMs)
+            };
+          })
+          .filter((iv) => iv.endMs >= iv.startMs);
+      }
+
+      function buildResultsLines({ educator, recordedOn, recordedFrom, durationMs, structWhole, structSmall, structPartners, structIndividual, wholeOtr, smallOtr, oneOnOneOtr, customOtrTotals, customPraiseTotals, praiseGroupStats, sustainedIntervals = [], specific, general, corrective, redirect, genCrit, indCrit, otrTotal, ratioText, otrRatioText, praiseRatioText, lessonTargetPosted, curriculaMaterialsUsed, lessonReadBefore, groupsStructured, allLessonElementsTaught, skippedLessonItems, regulationSpace, characterTraitGraphic, notes, engagementChecks, praiseRatings, skipSELObservations, skipQuestions, isSubsequentBlock, bins, events = [], includeOtr = true, includePraise = true }){
         const titlePrefix = state.mode === 'Praise' ? 'Instructional Feedback' : state.mode === 'Lesson Structure' ? 'Lesson Structure' : state.mode === 'NotesOnly' ? 'Observation' : 'Opportunities to Respond';
         const lines = [
           `${titlePrefix} Timer Results`
@@ -5497,6 +5992,19 @@
             }
           }
 
+          // Sustained Student Activity summary below ratios / engagement check
+          if (sustainedIntervals && sustainedIntervals.length > 0) {
+            const totalSustainedMs = sustainedIntervals.reduce((acc, iv) => acc + Math.max(0, iv.endMs - iv.startMs), 0);
+            const pct = durationMs > 0 ? Math.round((totalSustainedMs / durationMs) * 100) : 0;
+            lines.push("");
+            lines.push("Sustained Student Activity:");
+            lines.push(`  Total Time: ${formatElapsed(totalSustainedMs)} (${pct}% of observation)`);
+            sustainedIntervals.forEach((iv, idx) => {
+              const ivDur = Math.max(0, iv.endMs - iv.startMs);
+              lines.push(`  Interval ${idx + 1}: ${formatElapsed(iv.startMs)} - ${formatElapsed(iv.endMs)} (${formatElapsed(ivDur)})`);
+            });
+          }
+
           // Notes below the engagement check
           if (notes !== undefined && notes !== null) {
             lines.push("");
@@ -5559,6 +6067,36 @@
           lines.push(makeLine(`  General Criticism: ${genCrit}`, bins && bins.genCrit, "#f87171"));
           lines.push(makeLine(`  Individual Criticism: ${indCrit}`, bins && bins.indCrit, "#ef4444"));
           lines.push(`Total Statements: ${otrTotal}`);
+
+          const pGroups = [
+            { key: "whole", label: "Whole Group" },
+            { key: "small", label: "Small Group" },
+            { key: "oneOnOne", label: "One-On-One" }
+          ];
+          const activePraiseGroupCount = praiseGroupStats
+            ? pGroups.filter(g => praiseGroupStats[g.key] && praiseGroupStats[g.key].total > 0).length
+            : 0;
+          if (praiseGroupStats && (!includeOtr || activePraiseGroupCount > 1)) {
+            for (const g of pGroups) {
+              const gs = praiseGroupStats[g.key];
+              const gBins = bins && bins.praiseByGroup ? bins.praiseByGroup[g.key] : null;
+              if (!gs || gs.total <= 0) continue;
+              lines.push("");
+              lines.push(`Instructional Feedback (${g.label}):`);
+              lines.push(makeLine(`  Specific Praise: ${gs.specific}`, gBins && gBins.specific, "#22c55e"));
+              lines.push(makeLine(`  General Praise: ${gs.general}`, gBins && gBins.general, "#4ade80"));
+              lines.push(makeLine(`  Corrective Feedback: ${gs.corrective}`, gBins && gBins.corrective, "#38bdf8"));
+              if (gs.customPraiseTotals && gs.customPraiseTotals.length > 0) {
+                for (const item of gs.customPraiseTotals) {
+                  lines.push(makeLine(`  ${item.label}: ${item.count}`, item.id && gBins ? gBins[item.id] : null, "#2dd4bf"));
+                }
+              }
+              lines.push(makeLine(`  Redirective Statements: ${gs.redirect}`, gBins && gBins.redirect, "#fb923c"));
+              lines.push(makeLine(`  General Criticism: ${gs.genCrit}`, gBins && gBins.genCrit, "#f87171"));
+              lines.push(makeLine(`  Individual Criticism: ${gs.indCrit}`, gBins && gBins.indCrit, "#ef4444"));
+              lines.push(`Total ${g.label} Statements: ${gs.total} (${gs.ratioText})`);
+            }
+          }
 
           // 5-minute increment ratios placed directly under raw data of instructional feedback
           const numBlocks = Math.max(1, Math.ceil(durationMs / 300000));
@@ -5870,10 +6408,34 @@
         }
       }
 
-      function renderColumnSparkline(root, svgNS, sparkline, sparkX, sparkW, colW, totalMinutes, yPos, unitH = 3, transitionEvents = []) {
+      function renderSustainedActivityWalls(root, svgNS, sustainedIntervals, sparkX, sparkW, totalMinutes, topY, bottomY) {
+        if (!sustainedIntervals || sustainedIntervals.length === 0 || totalMinutes <= 0) return;
+        const totalWindowMs = totalMinutes * 60000;
+        const wallH = Math.max(1, bottomY - topY);
+        for (const iv of sustainedIntervals) {
+          const startFrac = Math.max(0, Math.min(1, (iv.startMs || 0) / totalWindowMs));
+          const endFrac = Math.max(startFrac, Math.min(1, (iv.endMs || 0) / totalWindowMs));
+          const wx = sparkX + startFrac * sparkW;
+          const ww = Math.max(1.5, (endFrac - startFrac) * sparkW);
+          const wallEl = el(svgNS, "rect", {
+            x: wx,
+            y: topY,
+            width: ww,
+            height: wallH,
+            rx: 1.5,
+            fill: "rgba(20, 184, 166, 0.22)"
+          });
+          wallEl.appendChild(el(svgNS, "title", {}, `Sustained Student Activity: ${formatElapsed(iv.startMs)} - ${formatElapsed(iv.endMs)}`));
+          root.appendChild(wallEl);
+        }
+      }
+
+      function renderColumnSparkline(root, svgNS, sparkline, sparkX, sparkW, colW, totalMinutes, yPos, unitH = 3, transitionEvents = [], sustainedIntervals = []) {
         const trackH = 18;
         const trackY = yPos - 14;
         const baseY = trackY + trackH - 3;
+
+        renderSustainedActivityWalls(root, svgNS, sustainedIntervals, sparkX, sparkW, totalMinutes, trackY, baseY + 1);
 
         for (let m = 1; m < totalMinutes; m++) {
           const lx = sparkX + m * colW;
@@ -5969,7 +6531,7 @@
           panelY, panelX = 495, panelW = 285, fontSans,
           totalMinutes, colW, sparkW,
           counts, minuteEvents, totalCount,
-          panelTitle, groupLabel, transitionEvents = []
+          panelTitle, groupLabel, transitionEvents = [], sustainedIntervals = []
         } = options;
 
         const totalColW = colW;
@@ -5982,6 +6544,8 @@
         const maxCount = Math.max(1, ...counts);
         const maxBarH = 34;
         const unitH = maxCount <= 4 ? 7 : (maxBarH / maxCount);
+
+        renderSustainedActivityWalls(root, svgNS, sustainedIntervals, totalSparkX, totalSparkW, totalMinutes, timelineY + 4, baseY + 2);
 
         for (let m = 0; m < totalMinutes; m++) {
           const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
@@ -6121,7 +6685,9 @@
           posBins, negBins, totalPos, totalNeg, ratioVal, praiseRatioColor,
           specificLine, generalLine, correctiveLine, customPositiveLines,
           redirectLine, genCritLine, indCritLine,
-          transitionEvents = []
+          transitionEvents = [],
+          sustainedIntervals = [],
+          panelTitle = "TOTAL INSTRUCTIONAL FEEDBACK"
         } = options;
 
         const maxPosCount = Math.max(0, ...posBins);
@@ -6135,6 +6701,8 @@
         const baseY = panelY + 58;
         const maxBarH = 26;
         const pyramidUnitH = maxPyramidCount <= 4 ? 6 : (maxBarH / maxPyramidCount);
+
+        renderSustainedActivityWalls(root, svgNS, sustainedIntervals, totalSparkX, totalSparkW, totalMinutes, timelineY + 4, baseY + maxBarH + 2);
 
         for (let m = 0; m < totalMinutes; m++) {
           const colCenter = totalSparkX + m * totalColW + (totalColW / 2);
@@ -6300,9 +6868,9 @@
 
         root.appendChild(el(svgNS, "text", {
           x: panelX + panelW / 2, y: panelY + 114, "text-anchor": "middle",
-          "font-size": 11.5, "font-weight": 800, "font-family": fontSans,
+          "font-size": 11, "font-weight": 800, "font-family": fontSans,
           fill: "#334155", "letter-spacing": "0.5px"
-        }, "TOTAL INSTRUCTIONAL FEEDBACK"));
+        }, panelTitle));
 
         const statTextEl = el(svgNS, "text", { x: panelX + panelW / 2, y: panelY + 138, "text-anchor": "middle", "font-family": fontSans });
         statTextEl.appendChild(el(svgNS, "tspan", { "font-size": 22, "font-weight": 800, fill: praiseRatioColor }, `${ratioVal}`));
@@ -6343,6 +6911,12 @@
           let otrOneOnOneLastLineIdx = -1;
           let praiseFirstCompLineIdx = -1;
           let praiseLastCompLineIdx = -1;
+          let praiseWgFirstCompLineIdx = -1;
+          let praiseWgLastCompLineIdx = -1;
+          let praiseSgFirstCompLineIdx = -1;
+          let praiseSgLastCompLineIdx = -1;
+          let praiseOooFirstCompLineIdx = -1;
+          let praiseOooLastCompLineIdx = -1;
           let activeSection = "";
 
           for (let i = 0; i < block.lines.length; i++) {
@@ -6352,7 +6926,20 @@
               block.lineYPositions.push(lineY);
               continue;
             }
-            if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "One-On-One:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:" || lineStr === "Five-Minute Increment Ratios:" || lineStr === "Notes:" || lineStr === "Engagement Check:") {
+            if (
+              lineStr === "Whole Group:" ||
+              lineStr === "Small Group:" ||
+              lineStr === "One-On-One:" ||
+              lineStr === "Instructional Feedback:" ||
+              lineStr === "Instructional Feedback (Whole Group):" ||
+              lineStr === "Instructional Feedback (Small Group):" ||
+              lineStr === "Instructional Feedback (One-On-One):" ||
+              lineStr === "Observations:" ||
+              lineStr === "Five-Minute Increment Ratios:" ||
+              lineStr === "Notes:" ||
+              lineStr === "Engagement Check:" ||
+              lineStr === "Sustained Student Activity:"
+            ) {
               activeSection = lineStr;
             } else if (rawLine && typeof rawLine === "object" && rawLine.sparkline) {
               if (activeSection === "Whole Group:") {
@@ -6367,6 +6954,15 @@
               } else if (activeSection === "Instructional Feedback:") {
                 if (praiseFirstCompLineIdx === -1) praiseFirstCompLineIdx = i;
                 praiseLastCompLineIdx = i;
+              } else if (activeSection === "Instructional Feedback (Whole Group):") {
+                if (praiseWgFirstCompLineIdx === -1) praiseWgFirstCompLineIdx = i;
+                praiseWgLastCompLineIdx = i;
+              } else if (activeSection === "Instructional Feedback (Small Group):") {
+                if (praiseSgFirstCompLineIdx === -1) praiseSgFirstCompLineIdx = i;
+                praiseSgLastCompLineIdx = i;
+              } else if (activeSection === "Instructional Feedback (One-On-One):") {
+                if (praiseOooFirstCompLineIdx === -1) praiseOooFirstCompLineIdx = i;
+                praiseOooLastCompLineIdx = i;
               }
             }
 
@@ -6412,20 +7008,21 @@
             oooPanelLocalY = Math.max(pad, targetOooY);
             maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, oooPanelLocalY + 155);
           }
-          let praisePanelLocalY = -1;
-          if (praiseFirstCompLineIdx !== -1 && praiseLastCompLineIdx !== -1) {
-            const midY = (block.lineYPositions[praiseFirstCompLineIdx] + block.lineYPositions[praiseLastCompLineIdx]) / 2;
+          const computePraisePanelLocalY = (firstIdx, lastIdx) => {
+            if (firstIdx === -1 || lastIdx === -1) return -1;
+            const midY = (block.lineYPositions[firstIdx] + block.lineYPositions[lastIdx]) / 2;
             let targetPy = midY - (175 / 2);
-            if (oooPanelLocalY !== -1 && targetPy < oooPanelLocalY + 155 + 10) {
-              targetPy = oooPanelLocalY + 155 + 10;
-            } else if (sgPanelLocalY !== -1 && targetPy < sgPanelLocalY + 155 + 10) {
-              targetPy = sgPanelLocalY + 155 + 10;
-            } else if (wgPanelLocalY !== -1 && targetPy < wgPanelLocalY + 155 + 10) {
-              targetPy = wgPanelLocalY + 155 + 10;
+            if (maxPanelBottomLocalY > 0 && targetPy < maxPanelBottomLocalY + 10) {
+              targetPy = maxPanelBottomLocalY + 10;
             }
-            praisePanelLocalY = Math.max(pad, targetPy);
-            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, praisePanelLocalY + 175);
-          }
+            const resolvedY = Math.max(pad, targetPy);
+            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, resolvedY + 175);
+            return resolvedY;
+          };
+          const praisePanelLocalY = computePraisePanelLocalY(praiseFirstCompLineIdx, praiseLastCompLineIdx);
+          const praiseWgPanelLocalY = computePraisePanelLocalY(praiseWgFirstCompLineIdx, praiseWgLastCompLineIdx);
+          const praiseSgPanelLocalY = computePraisePanelLocalY(praiseSgFirstCompLineIdx, praiseSgLastCompLineIdx);
+          const praiseOooPanelLocalY = computePraisePanelLocalY(praiseOooFirstCompLineIdx, praiseOooLastCompLineIdx);
 
           block._panelMeta = {
             otrWholeFirstLineIdx,
@@ -6436,10 +7033,19 @@
             otrOneOnOneLastLineIdx,
             praiseFirstCompLineIdx,
             praiseLastCompLineIdx,
+            praiseWgFirstCompLineIdx,
+            praiseWgLastCompLineIdx,
+            praiseSgFirstCompLineIdx,
+            praiseSgLastCompLineIdx,
+            praiseOooFirstCompLineIdx,
+            praiseOooLastCompLineIdx,
             wgPanelLocalY,
             sgPanelLocalY,
             oooPanelLocalY,
-            praisePanelLocalY
+            praisePanelLocalY,
+            praiseWgPanelLocalY,
+            praiseSgPanelLocalY,
+            praiseOooPanelLocalY
           };
 
           block.textBlockH = Math.max(lineY + 14, maxPanelBottomLocalY + 12);
@@ -6473,6 +7079,7 @@
           const panelMaxSparkW = Math.min(236, Math.max(96, totalMinutes * 34));
           const panelColW = panelMaxSparkW / totalMinutes;
           const blockTransitions = (block.transitions || []).slice().sort((a, b) => a.tMs - b.tMs);
+          const blockSustained = (block.sustainedIntervals || []).slice();
 
           let maxSparkBinCount = 1;
           for (const rawL of block.lines) {
@@ -6884,7 +7491,21 @@
               }
             }
 
-            if (lineText === "Notes:" || lineText === "Observations:" || lineText === "Engagement Check:" || lineText === "Lesson Structure:" || lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "One-On-One:" || lineText === "Instructional Feedback:" || lineText === "Five-Minute Increment Ratios:") {
+            if (
+              lineText === "Notes:" ||
+              lineText === "Observations:" ||
+              lineText === "Engagement Check:" ||
+              lineText === "Sustained Student Activity:" ||
+              lineText === "Lesson Structure:" ||
+              lineText === "Whole Group:" ||
+              lineText === "Small Group:" ||
+              lineText === "One-On-One:" ||
+              lineText === "Instructional Feedback:" ||
+              lineText === "Instructional Feedback (Whole Group):" ||
+              lineText === "Instructional Feedback (Small Group):" ||
+              lineText === "Instructional Feedback (One-On-One):" ||
+              lineText === "Five-Minute Increment Ratios:"
+            ) {
               root.appendChild(el(svgNS, "text", {
                 x: pad + 4,
                 y: yPos,
@@ -6894,7 +7515,27 @@
                 "font-weight": 700,
                 fill: "#0f172a"
               }, lineText));
-              if (lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "One-On-One:" || lineText === "Instructional Feedback:") {
+              if (lineText === "Sustained Student Activity:") {
+                root.appendChild(el(svgNS, "rect", {
+                  x: pad + 196,
+                  y: yPos - 11,
+                  width: 16,
+                  height: 12,
+                  rx: 2,
+                  fill: "rgba(20, 184, 166, 0.24)",
+                  stroke: "rgba(13, 148, 136, 0.55)",
+                  "stroke-width": 1
+                }));
+              }
+              if (
+                lineText === "Whole Group:" ||
+                lineText === "Small Group:" ||
+                lineText === "One-On-One:" ||
+                lineText === "Instructional Feedback:" ||
+                lineText === "Instructional Feedback (Whole Group):" ||
+                lineText === "Instructional Feedback (Small Group):" ||
+                lineText === "Instructional Feedback (One-On-One):"
+              ) {
                 renderSparklineTimelineHeader(root, svgNS, sparkX, sparkW, colW, totalMinutes, yPos, fontSans);
               }
               continue;
@@ -6951,7 +7592,7 @@
 
               root.appendChild(textEl);
               if (lineItem && typeof lineItem === "object" && lineItem.sparkline) {
-                renderColumnSparkline(root, svgNS, lineItem.sparkline, sparkX, sparkW, colW, totalMinutes, yPos, rowSparkUnitH, blockTransitions);
+                renderColumnSparkline(root, svgNS, lineItem.sparkline, sparkX, sparkW, colW, totalMinutes, yPos, rowSparkUnitH, blockTransitions, blockSustained);
               }
               continue;
             }
@@ -7016,7 +7657,8 @@
               totalCount: wgEvents.length,
               panelTitle: "TOTAL WHOLE GROUP OPPORTUNITIES TO RESPOND",
               groupLabel: "Whole Group",
-              transitionEvents: blockTransitions
+              transitionEvents: blockTransitions,
+              sustainedIntervals: blockSustained
             });
           }
 
@@ -7032,7 +7674,8 @@
               totalCount: sgEvents.length,
               panelTitle: "TOTAL SMALL GROUP OPPORTUNITIES TO RESPOND",
               groupLabel: "Small Group",
-              transitionEvents: blockTransitions
+              transitionEvents: blockTransitions,
+              sustainedIntervals: blockSustained
             });
           }
 
@@ -7048,12 +7691,14 @@
               totalCount: oooEvents.length,
               panelTitle: "TOTAL ONE-ON-ONE OPPORTUNITIES TO RESPOND",
               groupLabel: "One-On-One",
-              transitionEvents: blockTransitions
+              transitionEvents: blockTransitions,
+              sustainedIntervals: blockSustained
             });
           }
 
-          if (pMeta.praisePanelLocalY >= 0) {
-            const praiseCompLines = block.lines.slice(pMeta.praiseFirstCompLineIdx, pMeta.praiseLastCompLineIdx + 1)
+          const renderPraisePyramidSlice = (firstIdx, lastIdx, panelLocalY, panelTitle, ratioOverride) => {
+            if (panelLocalY < 0 || firstIdx === -1 || lastIdx === -1) return;
+            const praiseCompLines = block.lines.slice(firstIdx, lastIdx + 1)
               .filter(l => l && typeof l === "object" && l.sparkline);
             const specificLine = praiseCompLines.find(l => l.text.trim().startsWith("Specific Praise:"));
             const generalLine = praiseCompLines.find(l => l.text.trim().startsWith("General Praise:"));
@@ -7089,14 +7734,14 @@
               totalNeg += nSum;
             }
 
-            const rawPraiseRatio = block.praiseRatioText || formatPraiseRatio(totalPos, totalNeg, block.durationMs);
+            const rawPraiseRatio = ratioOverride || formatPraiseRatio(totalPos, totalNeg, block.durationMs);
             const ratioParen = rawPraiseRatio.match(/\(([^)]+)\)/);
             const ratioVal = ratioParen ? ratioParen[1] : rawPraiseRatio;
             const ratioNum = parseFloat(ratioVal);
             const praiseRatioColor = !isNaN(ratioNum) && ratioNum >= 5 ? "#16a34a" : "#dc2626";
 
             renderTotalInstructionalFeedbackPyramidPanel(root, svgNS, {
-              panelY: currentYOffset + pMeta.praisePanelLocalY,
+              panelY: currentYOffset + panelLocalY,
               fontSans,
               totalMinutes,
               colW: panelColW,
@@ -7114,9 +7759,16 @@
               redirectLine,
               genCritLine,
               indCritLine,
-              transitionEvents: blockTransitions
+              transitionEvents: blockTransitions,
+              sustainedIntervals: blockSustained,
+              panelTitle
             });
-          }
+          };
+
+          renderPraisePyramidSlice(pMeta.praiseFirstCompLineIdx, pMeta.praiseLastCompLineIdx, pMeta.praisePanelLocalY, "TOTAL INSTRUCTIONAL FEEDBACK", block.praiseRatioText);
+          renderPraisePyramidSlice(pMeta.praiseWgFirstCompLineIdx, pMeta.praiseWgLastCompLineIdx, pMeta.praiseWgPanelLocalY, "WHOLE GROUP INSTRUCTIONAL FEEDBACK");
+          renderPraisePyramidSlice(pMeta.praiseSgFirstCompLineIdx, pMeta.praiseSgLastCompLineIdx, pMeta.praiseSgPanelLocalY, "SMALL GROUP INSTRUCTIONAL FEEDBACK");
+          renderPraisePyramidSlice(pMeta.praiseOooFirstCompLineIdx, pMeta.praiseOooLastCompLineIdx, pMeta.praiseOooPanelLocalY, "ONE-ON-ONE INSTRUCTIONAL FEEDBACK");
 
           currentYOffset += block.textBlockH;
 
@@ -7237,6 +7889,41 @@
           }
         }
 
+        const praiseGroupStats = {};
+        for (const gKey of ["whole", "small", "oneOnOne"]) {
+          const gb = (bins.praiseByGroup && bins.praiseByGroup[gKey]) || {};
+          const gSpec = (gb.specific || []).reduce((a, b) => a + b, 0);
+          const gGen = (gb.general || []).reduce((a, b) => a + b, 0);
+          const gCorr = (gb.corrective || []).reduce((a, b) => a + b, 0);
+          const gRed = (gb.redirect || []).reduce((a, b) => a + b, 0);
+          const gGenCrit = (gb.genCrit || []).reduce((a, b) => a + b, 0);
+          const gIndCrit = (gb.indCrit || []).reduce((a, b) => a + b, 0);
+          const gCustomTotals = [];
+          let gCustomSum = 0;
+          if (state.customPraiseButtons) {
+            for (const cb of state.customPraiseButtons) {
+              const cnt = (gb[cb.id] || []).reduce((a, b) => a + b, 0);
+              gCustomTotals.push({ id: cb.id, label: cb.label, count: cnt });
+              gCustomSum += cnt;
+            }
+          }
+          const gPos = gSpec + gGen + gCorr + gCustomSum;
+          const gNeg = gRed + gGenCrit + gIndCrit;
+          praiseGroupStats[gKey] = {
+            specific: gSpec,
+            general: gGen,
+            corrective: gCorr,
+            redirect: gRed,
+            genCrit: gGenCrit,
+            indCrit: gIndCrit,
+            customPraiseTotals: gCustomTotals,
+            positive: gPos,
+            negative: gNeg,
+            total: gPos + gNeg,
+            ratioText: formatPraiseRatio(gPos, gNeg, durationMs)
+          };
+        }
+
         const totalOtr = state.otrEvents.filter(e =>
           e.kind.startsWith("otrWhole_") ||
           e.kind.startsWith("otrSmall_") ||
@@ -7288,6 +7975,8 @@
         }
         const sharedBlocks = [];
         
+        const resolvedSustainedIntervals = getResolvedSustainedIntervals(durationMs);
+
         for (const renderMode of renderModes) {
           // Create lines and charts for this block
           const oldStateMode = state.mode;
@@ -7343,6 +8032,8 @@
               oneOnOneOtr: oneOnOneOtrTotals,
               customOtrTotals: customOtrTotals,
               customPraiseTotals: customPraiseTotals,
+              praiseGroupStats: praiseGroupStats,
+              sustainedIntervals: resolvedSustainedIntervals,
 
               specific: totalSpecific,
               general: totalGeneral,
@@ -7375,7 +8066,8 @@
             events: modeEvents,
             bins,
             praiseRatioText: formatPraiseRatio(positivePraise, negativePraise, durationMs),
-            transitions: (state.otrEvents || []).filter(e => e.kind === "transition")
+            transitions: (state.otrEvents || []).filter(e => e.kind === "transition"),
+            sustainedIntervals: resolvedSustainedIntervals
           });
         }
 
@@ -7443,6 +8135,8 @@
               oneOnOneOtr: oneOnOneOtrTotals,
               customOtrTotals: customOtrTotals,
               customPraiseTotals: customPraiseTotals,
+              praiseGroupStats: praiseGroupStats,
+              sustainedIntervals: resolvedSustainedIntervals,
               specific: totalSpecific,
               general: totalGeneral,
               corrective: totalCorrective,
@@ -7468,6 +8162,7 @@
           sharedBlocks[0].bins = bins;
           sharedBlocks[0].praiseRatioText = formatPraiseRatio(positivePraise, negativePraise, durationMs);
           sharedBlocks[0].transitions = (state.otrEvents || []).filter(e => e.kind === "transition");
+          sharedBlocks[0].sustainedIntervals = resolvedSustainedIntervals;
           state.mode = oldStateMode;
         };
 
@@ -7592,16 +8287,21 @@
 
         // 2. Raw Data CSV Download button
         const csvBtn = document.getElementById("csvBtn");
-        function getEventCsvMeta(kind) {
+        function getEventCsvMeta(evOrKind) {
+          const kind = typeof evOrKind === "string" ? evOrKind : evOrKind.kind;
+          const evGroup = (typeof evOrKind === "object" && evOrKind && evOrKind.group) ? evOrKind.group : null;
+          const groupTag = evGroup === "whole" ? "Whole Group" : (evGroup === "small" ? "Small Group" : (evGroup === "oneOnOne" ? "One-On-One" : ""));
+          const withGroup = (base) => groupTag ? `${base} - ${groupTag}` : base;
+
           if (kind === "transition") {
             return { category: "Transition", eventName: "Transition", detail: "Classroom Transition" };
           }
-          if (kind === "specific") return { category: "Instructional Feedback", eventName: "Specific Praise", detail: "Positive" };
-          if (kind === "general") return { category: "Instructional Feedback", eventName: "General Praise", detail: "Positive" };
-          if (kind === "corrective") return { category: "Instructional Feedback", eventName: "Corrective Feedback", detail: "Positive" };
-          if (kind === "redirect") return { category: "Instructional Feedback", eventName: "Redirective Statements", detail: "Negative" };
-          if (kind === "genCrit") return { category: "Instructional Feedback", eventName: "General Criticism", detail: "Negative" };
-          if (kind === "indCrit") return { category: "Instructional Feedback", eventName: "Individual Criticism", detail: "Negative" };
+          if (kind === "specific") return { category: "Instructional Feedback", eventName: "Specific Praise", detail: withGroup("Positive") };
+          if (kind === "general") return { category: "Instructional Feedback", eventName: "General Praise", detail: withGroup("Positive") };
+          if (kind === "corrective") return { category: "Instructional Feedback", eventName: "Corrective Feedback", detail: withGroup("Positive") };
+          if (kind === "redirect") return { category: "Instructional Feedback", eventName: "Redirective Statements", detail: withGroup("Negative") };
+          if (kind === "genCrit") return { category: "Instructional Feedback", eventName: "General Criticism", detail: withGroup("Negative") };
+          if (kind === "indCrit") return { category: "Instructional Feedback", eventName: "Individual Criticism", detail: withGroup("Negative") };
           if (kind === "structWhole") return { category: "Lesson Structure", eventName: "Whole Group", detail: "Structure Change" };
           if (kind === "structSmall") return { category: "Lesson Structure", eventName: "Small Group", detail: "Structure Change" };
           if (kind === "structPartners") return { category: "Lesson Structure", eventName: "Partners", detail: "Structure Change" };
@@ -7609,7 +8309,7 @@
 
           const customPraise = (state.customPraiseButtons || []).find(c => c.id === kind);
           if (customPraise) {
-            return { category: "Instructional Feedback", eventName: customPraise.label, detail: "Positive (Custom)" };
+            return { category: "Instructional Feedback", eventName: customPraise.label, detail: withGroup("Positive (Custom)") };
           }
 
           const otrDetails = getOtrEventDetails(kind);
@@ -7678,7 +8378,38 @@
             for (const cp of customPraiseTotals) {
               lines.push(row(["Instructional Feedback", cp.label, cp.count]));
             }
+
+            const csvPraiseGroups = [
+              { key: "whole", label: "Whole Group" },
+              { key: "small", label: "Small Group" },
+              { key: "oneOnOne", label: "One-On-One" }
+            ];
+            for (const g of csvPraiseGroups) {
+              const gs = praiseGroupStats[g.key];
+              if (!gs) continue;
+              const sec = `Instructional Feedback (${g.label})`;
+              lines.push(row([sec, "Total Statements", gs.total]));
+              lines.push(row([sec, "Positive Statements", gs.positive]));
+              lines.push(row([sec, "Negative Statements", gs.negative]));
+              lines.push(row([sec, "Positive to Negative Ratio", gs.ratioText]));
+              lines.push(row([sec, "Specific Praise", gs.specific]));
+              lines.push(row([sec, "General Praise", gs.general]));
+              lines.push(row([sec, "Corrective Feedback", gs.corrective]));
+              lines.push(row([sec, "Redirective Statements", gs.redirect]));
+              lines.push(row([sec, "General Criticism", gs.genCrit]));
+              lines.push(row([sec, "Individual Criticism", gs.indCrit]));
+              for (const cp of gs.customPraiseTotals) {
+                lines.push(row([sec, cp.label, cp.count]));
+              }
+            }
           }
+
+          const totalSustainedMs = resolvedSustainedIntervals.reduce((acc, iv) => acc + Math.max(0, iv.endMs - iv.startMs), 0);
+          const sustainedPct = durationMs > 0 ? Math.round((totalSustainedMs / durationMs) * 100) : 0;
+          lines.push(row(["Sustained Student Activity", "Intervals Recorded", resolvedSustainedIntervals.length]));
+          lines.push(row(["Sustained Student Activity", "Total Duration", formatElapsed(totalSustainedMs)]));
+          lines.push(row(["Sustained Student Activity", "Total Duration (Seconds)", (totalSustainedMs / 1000).toFixed(1)]));
+          lines.push(row(["Sustained Student Activity", "Percent of Observation", `${sustainedPct}%`]));
 
           lines.push(row(["Transitions", "Total Transitions", transitionEvents.length]));
 
@@ -7760,6 +8491,22 @@
             ]));
           }
 
+          if (resolvedSustainedIntervals.length > 0) {
+            lines.push("");
+            lines.push(row(["SUSTAINED STUDENT ACTIVITY INTERVALS"]));
+            lines.push(row(["Interval #", "Start Timestamp (MM:SS.d)", "End Timestamp (MM:SS.d)", "Duration (MM:SS.d)", "Duration (Seconds)"]));
+            resolvedSustainedIntervals.forEach((iv, idx) => {
+              const durMs = Math.max(0, iv.endMs - iv.startMs);
+              lines.push(row([
+                idx + 1,
+                formatElapsed(iv.startMs),
+                formatElapsed(iv.endMs),
+                formatElapsed(durMs),
+                (durMs / 1000).toFixed(1)
+              ]));
+            });
+          }
+
           // 3. Chronological Timestamped Events
           lines.push("");
           lines.push(row(["CHRONOLOGICAL EVENTS"]));
@@ -7767,7 +8514,7 @@
 
           const chronological = [];
           for (const ev of state.otrEvents) {
-            const meta = getEventCsvMeta(ev.kind);
+            const meta = getEventCsvMeta(ev);
             chronological.push({
               tMs: Math.max(0, ev.tMs),
               category: meta.category,
@@ -7775,6 +8522,21 @@
               detail: meta.detail
             });
           }
+          resolvedSustainedIntervals.forEach((iv, idx) => {
+            const durMs = Math.max(0, iv.endMs - iv.startMs);
+            chronological.push({
+              tMs: iv.startMs,
+              category: "Sustained Student Activity",
+              eventName: "Sustained Student Activity (Start)",
+              detail: `Interval ${idx + 1}`
+            });
+            chronological.push({
+              tMs: iv.endMs,
+              category: "Sustained Student Activity",
+              eventName: "Sustained Student Activity (End)",
+              detail: `Interval ${idx + 1} (${formatElapsed(durMs)})`
+            });
+          });
           for (const chk of (state.engagementChecks || [])) {
             const tMs = Math.max(0, (chk.timeMin || 0) * 60000);
             const pct = chk.totalStudents > 0 ? Math.round((chk.offTaskStudents / chk.totalStudents) * 100) : 0;
