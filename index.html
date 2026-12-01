@@ -56,6 +56,17 @@
       --otr-sg-teamshare:#e0510f;  /* Legacy fallback */
       --otr-sg-custom:#ea5d15;     /* Custom Orange */
 
+      /* One-On-One - 3 Columns (Teal/Cyan shades, white-text contrast) */
+      --otr-ooo-cloze:#0e7490;
+      --otr-ooo-nonverbal:#0891b2;
+      --otr-ooo-written:#0d9488;
+      --otr-ooo-choral:#115e59;
+      --otr-ooo-tps:#0d9488;
+      --otr-ooo-precision:#0f766e;
+      --otr-ooo-volunteer:#0891b2;
+      --otr-ooo-cold:#0f766e;
+      --otr-ooo-warm:#115e59;
+
       /* Legacy fallbacks */
       --otr-choral:#7b47c4;
       --otr-cloze:#9b75d4;
@@ -266,6 +277,19 @@
     .btn.otr.otr-sg-warm{background:var(--otr-sg-warm); color:#fff;}
     .btn.otr.otr-sg-cold{background:var(--otr-sg-cold); color:#fff;}
     .btn.otr.otr-sg-volunteer{background:var(--otr-sg-volunteer); color:#fff;}
+
+    /* One-On-One Buttons (Teal/Cyan shades; non-clickable options appear clearly disabled in uniform grey) */
+    .btn.otr.otr-ooo-tps{background:var(--otr-ooo-tps); color:#fff;}
+    .btn.otr.otr-ooo-choral{background:var(--otr-ooo-choral); color:#fff;}
+    .btn.otr.otr-ooo-cloze{background:var(--otr-ooo-cloze); color:#fff;}
+    .btn.otr.otr-ooo-written{background:var(--otr-ooo-written); color:#fff;}
+    .btn.otr.otr-ooo-nonverbal{background:var(--otr-ooo-nonverbal); color:#fff;}
+    .btn.otr.otr-ooo-precision{background:var(--otr-ooo-precision); color:#fff;}
+    .btn.otr.otr-ooo-warm{background:var(--otr-ooo-warm); color:#fff;}
+    .btn.otr.otr-ooo-cold{background:var(--otr-ooo-cold); color:#fff;}
+    .btn.otr.otr-ooo-volunteer{background:var(--otr-ooo-volunteer); color:#fff;}
+    .btn.otr.is-ooo-locked,
+    .btn.otr.is-ooo-locked:disabled{background:#9ca3af; border-color:rgba(0,0,0,.14); color:#fff; opacity:.45; filter:none; cursor:not-allowed;}
 
     /* Legacy class aliases */
     .btn.otr.otr-choral{background:var(--otr-wg-choral); color:#fff;}
@@ -979,7 +1003,7 @@
       gap: 3px;
       box-sizing: border-box;
       width: 100%;
-      max-width: 300px;
+      max-width: 390px;
       user-select: none;
     }
     .apple-segment {
@@ -987,9 +1011,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 10px;
+      padding: 4px 8px;
       height: 30px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: #64748b;
       background: transparent;
@@ -1557,6 +1581,10 @@
       .apple-segmented-control {
         max-width: 100%;
       }
+      .apple-segment {
+        padding: 4px 6px;
+        font-size: 12px;
+      }
       .otr-columns-3-container {
         gap: 6px;
       }
@@ -1978,11 +2006,12 @@
             </button>
           </div>
 
-          <!-- Apple-style Whole Group / Small Group Toggle -->
+          <!-- Apple-style Whole Group / Small Group / One-On-One Toggle -->
           <div id="otrGroupToggleContainer" class="otr-group-toggle-container">
             <div class="apple-segmented-control" role="tablist" aria-label="Opportunity to Respond Mode">
               <button type="button" id="toggleWholeGroupBtn" class="apple-segment is-active" role="tab" aria-selected="true">Whole Group</button>
               <button type="button" id="toggleSmallGroupBtn" class="apple-segment" role="tab" aria-selected="false">Small Group</button>
+              <button type="button" id="toggleOneOnOneBtn" class="apple-segment" role="tab" aria-selected="false">One-On-One</button>
             </div>
           </div>
 
@@ -2032,6 +2061,30 @@
                 <button id="otrSmallWarmBtn" class="btn otr otr-sg-warm" type="button" disabled>Warm Response<span class="btn-badge" id="badge-otrSmallWarm" aria-hidden="true">0</span></button>
                 <button id="otrSmallColdBtn" class="btn otr otr-sg-cold" type="button" disabled>Cold Response<span class="btn-badge" id="badge-otrSmallCold" aria-hidden="true">0</span></button>
                 <button id="otrSmallVolunteerBtn" class="btn otr otr-sg-volunteer" type="button" disabled>Volunteer<span class="btn-badge" id="badge-otrSmallVolunteer" aria-hidden="true">0</span></button>
+              </div>
+            </div>
+
+            <!-- One-On-One Buttons View (Teal/Cyan shades; only Written Responses, Warm Response, Cold Response, Nonverbal Response, and Cloze Reading are clickable) -->
+            <div id="otrOneOnOneView" class="otr-columns-3-container" style="display: none;" aria-label="One-On-One Opportunities to Respond">
+              <!-- Column 1: Choral Response (locked), Written Response, Nonverbal Response, Cloze Reading -->
+              <div class="otr-col" id="otrOneOnOneCol1">
+                <button id="otrOneOnOneChoralBtn" class="btn otr otr-ooo-choral is-ooo-locked" type="button" disabled aria-disabled="true">Choral Response</button>
+                <button id="otrOneOnOneWrittenBtn" class="btn otr otr-ooo-written" type="button" disabled>Written Responses<span class="btn-badge" id="badge-otrOneOnOneWritten" aria-hidden="true">0</span></button>
+                <button id="otrOneOnOneNonverbalBtn" class="btn otr otr-ooo-nonverbal" type="button" disabled>Nonverbal Response<span class="btn-badge" id="badge-otrOneOnOneNonverbal" aria-hidden="true">0</span></button>
+                <button id="otrOneOnOneClozeBtn" class="btn otr otr-ooo-cloze" type="button" disabled>Cloze Reading<span class="btn-badge" id="badge-otrOneOnOneCloze" aria-hidden="true">0</span></button>
+              </div>
+
+              <!-- Column 2: Precision Partner (locked) and Think, Pair, Share (locked) -->
+              <div class="otr-col" id="otrOneOnOneCol2">
+                <button id="otrOneOnOnePrecisionBtn" class="btn otr otr-ooo-precision is-ooo-locked" type="button" disabled aria-disabled="true">Precision Partner</button>
+                <button id="otrOneOnOneTpsBtn" class="btn otr otr-ooo-tps is-ooo-locked" type="button" disabled aria-disabled="true">Think, Pair, Share</button>
+              </div>
+
+              <!-- Column 3: Warm Response, Cold Response, and Volunteer (locked) -->
+              <div class="otr-col" id="otrOneOnOneCol3">
+                <button id="otrOneOnOneWarmBtn" class="btn otr otr-ooo-warm" type="button" disabled>Warm Response<span class="btn-badge" id="badge-otrOneOnOneWarm" aria-hidden="true">0</span></button>
+                <button id="otrOneOnOneColdBtn" class="btn otr otr-ooo-cold" type="button" disabled>Cold Response<span class="btn-badge" id="badge-otrOneOnOneCold" aria-hidden="true">0</span></button>
+                <button id="otrOneOnOneVolunteerBtn" class="btn otr otr-ooo-volunteer is-ooo-locked" type="button" disabled aria-disabled="true">Volunteer</button>
               </div>
             </div>
           </div>
@@ -3061,9 +3114,11 @@
         const otrGroupToggleContainer = document.getElementById("otrGroupToggleContainer");
         const toggleWholeGroupBtn = document.getElementById("toggleWholeGroupBtn");
         const toggleSmallGroupBtn = document.getElementById("toggleSmallGroupBtn");
+        const toggleOneOnOneBtn = document.getElementById("toggleOneOnOneBtn");
         const otrButtonsWrapper = document.getElementById("otrButtonsWrapper");
         const otrWholeGroupView = document.getElementById("otrWholeGroupView");
         const otrSmallGroupView = document.getElementById("otrSmallGroupView");
+        const otrOneOnOneView = document.getElementById("otrOneOnOneView");
         
         const praiseContainer = document.getElementById("praiseContainer");
         const praiseSubLabel = document.getElementById("praiseSubLabel");
@@ -3084,15 +3139,23 @@
             toggleSmallGroupBtn.classList.toggle("is-active", group === "small");
             toggleSmallGroupBtn.setAttribute("aria-selected", group === "small" ? "true" : "false");
           }
+          if (toggleOneOnOneBtn) {
+            toggleOneOnOneBtn.classList.toggle("is-active", group === "oneOnOne");
+            toggleOneOnOneBtn.setAttribute("aria-selected", group === "oneOnOne" ? "true" : "false");
+          }
           if (otrWholeGroupView) {
             otrWholeGroupView.style.display = group === "whole" ? "grid" : "none";
           }
           if (otrSmallGroupView) {
             otrSmallGroupView.style.display = group === "small" ? "grid" : "none";
           }
+          if (otrOneOnOneView) {
+            otrOneOnOneView.style.display = group === "oneOnOne" ? "grid" : "none";
+          }
           if (recordEvent && state.startedAt !== null && state.stoppedAt === null) {
             const tMs = performance.now() - state.startedAt;
-            state.otrEvents.push({ tMs, kind: group === "whole" ? "structWhole" : "structSmall" });
+            const structKind = group === "whole" ? "structWhole" : (group === "small" ? "structSmall" : "structIndividual");
+            state.otrEvents.push({ tMs, kind: structKind });
             updateUndoBtn();
             updateButtonBadges();
           }
@@ -3103,6 +3166,9 @@
         }
         if (toggleSmallGroupBtn) {
           toggleSmallGroupBtn.addEventListener("click", () => setOtrGroupView("small", true));
+        }
+        if (toggleOneOnOneBtn) {
+          toggleOneOnOneBtn.addEventListener("click", () => setOtrGroupView("oneOnOne", true));
         }
 
         if (state.mode === "Praise") {
@@ -3303,6 +3369,17 @@
         const otrSmallColdBtn = document.getElementById("otrSmallColdBtn");
         const otrSmallVolunteerBtn = document.getElementById("otrSmallVolunteerBtn");
 
+        // One-On-One OTR Button Elements (only Written Responses, Nonverbal Response, Cloze Reading, and Cold Response are clickable)
+        const otrOneOnOneTpsBtn = document.getElementById("otrOneOnOneTpsBtn");
+        const otrOneOnOneChoralBtn = document.getElementById("otrOneOnOneChoralBtn");
+        const otrOneOnOneClozeBtn = document.getElementById("otrOneOnOneClozeBtn");
+        const otrOneOnOneWrittenBtn = document.getElementById("otrOneOnOneWrittenBtn");
+        const otrOneOnOneNonverbalBtn = document.getElementById("otrOneOnOneNonverbalBtn");
+        const otrOneOnOnePrecisionBtn = document.getElementById("otrOneOnOnePrecisionBtn");
+        const otrOneOnOneWarmBtn = document.getElementById("otrOneOnOneWarmBtn");
+        const otrOneOnOneColdBtn = document.getElementById("otrOneOnOneColdBtn");
+        const otrOneOnOneVolunteerBtn = document.getElementById("otrOneOnOneVolunteerBtn");
+
         // Legacy aliases
         const otrChoralBtn = otrWholeChoralBtn;
         const otrClozeBtn = otrWholeClozeBtn;
@@ -3502,6 +3579,17 @@
           if (otrSmallColdBtn) otrSmallColdBtn.disabled = !on;
           if (otrSmallVolunteerBtn) otrSmallVolunteerBtn.disabled = !on;
 
+          // One-On-One Buttons: ONLY Written Responses, Nonverbal Response, Cloze Reading, Warm Response, and Cold Response can be clicked
+          if (otrOneOnOneClozeBtn) otrOneOnOneClozeBtn.disabled = !on;
+          if (otrOneOnOneWrittenBtn) otrOneOnOneWrittenBtn.disabled = !on;
+          if (otrOneOnOneNonverbalBtn) otrOneOnOneNonverbalBtn.disabled = !on;
+          if (otrOneOnOneWarmBtn) otrOneOnOneWarmBtn.disabled = !on;
+          if (otrOneOnOneColdBtn) otrOneOnOneColdBtn.disabled = !on;
+          if (otrOneOnOneTpsBtn) otrOneOnOneTpsBtn.disabled = true;
+          if (otrOneOnOneChoralBtn) otrOneOnOneChoralBtn.disabled = true;
+          if (otrOneOnOnePrecisionBtn) otrOneOnOnePrecisionBtn.disabled = true;
+          if (otrOneOnOneVolunteerBtn) otrOneOnOneVolunteerBtn.disabled = true;
+
           if (praiseSpecificBtn) praiseSpecificBtn.disabled = !on;
           if (praiseGeneralBtn) praiseGeneralBtn.disabled = !on;
           if (praiseCorrectiveBtn) praiseCorrectiveBtn.disabled = !on;
@@ -3539,7 +3627,7 @@
           { badgeId: "badge-otrWholeCold", kinds: ["otrWhole_cold"] },
           { badgeId: "badge-otrWholeVolunteer", kinds: ["otrWhole_volunteer"] },
 
-          // Small Group Buttons (shades of blue)
+          // Small Group Buttons (shades of orange)
           { badgeId: "badge-otrSmallTps", kinds: ["otrSmall_tps"] },
           { badgeId: "badge-otrSmallChoral", kinds: ["otrSmall_choral"] },
           { badgeId: "badge-otrSmallCloze", kinds: ["otrSmall_cloze"] },
@@ -3553,6 +3641,13 @@
           { badgeId: "badge-otrSmallWarm", kinds: ["otrSmall_warm", "otrWarm"] },
           { badgeId: "badge-otrSmallCold", kinds: ["otrSmall_cold", "otrCold"] },
           { badgeId: "badge-otrSmallVolunteer", kinds: ["otrSmall_volunteer", "otrVolunteer"] },
+
+          // One-On-One Clickable Buttons
+          { badgeId: "badge-otrOneOnOneCloze", kinds: ["otrOneOnOne_cloze"] },
+          { badgeId: "badge-otrOneOnOneWritten", kinds: ["otrOneOnOne_written"] },
+          { badgeId: "badge-otrOneOnOneNonverbal", kinds: ["otrOneOnOne_nonverbal"] },
+          { badgeId: "badge-otrOneOnOneWarm", kinds: ["otrOneOnOne_warm"] },
+          { badgeId: "badge-otrOneOnOneCold", kinds: ["otrOneOnOne_cold"] },
 
           // Praise / SEL Buttons
           { badgeId: "badge-praiseSpecific", kinds: ["specific"] },
@@ -3571,6 +3666,7 @@
             }
             if (k.startsWith("otrWhole_")) return "structWhole";
             if (k.startsWith("otrSmall_")) return "structSmall";
+            if (k.startsWith("otrOneOnOne_")) return "structIndividual";
             if (["otrChoral", "otrCloze", "otrWhiteboard", "otrWritten", "otrNonverbal", "otrOtherWhole"].includes(k)) {
               return "structWhole";
             }
@@ -3770,6 +3866,13 @@
         if (otrSmallColdBtn) otrSmallColdBtn.addEventListener("click", () => doOtr("otrSmall_cold"));
         if (otrSmallVolunteerBtn) otrSmallVolunteerBtn.addEventListener("click", () => doOtr("otrSmall_volunteer"));
 
+        // One-On-One Clickable Button Handlers (Written Responses, Nonverbal Response, Cloze Reading, Warm Response, Cold Response)
+        if (otrOneOnOneClozeBtn) otrOneOnOneClozeBtn.addEventListener("click", () => doOtr("otrOneOnOne_cloze"));
+        if (otrOneOnOneWrittenBtn) otrOneOnOneWrittenBtn.addEventListener("click", () => doOtr("otrOneOnOne_written"));
+        if (otrOneOnOneNonverbalBtn) otrOneOnOneNonverbalBtn.addEventListener("click", () => doOtr("otrOneOnOne_nonverbal"));
+        if (otrOneOnOneWarmBtn) otrOneOnOneWarmBtn.addEventListener("click", () => doOtr("otrOneOnOne_warm"));
+        if (otrOneOnOneColdBtn) otrOneOnOneColdBtn.addEventListener("click", () => doOtr("otrOneOnOne_cold"));
+
         if (praiseSpecificBtn) praiseSpecificBtn.addEventListener("click", () => doOtr("specific"));
         if (praiseGeneralBtn) praiseGeneralBtn.addEventListener("click", () => doOtr("general"));
         if (praiseCorrectiveBtn) praiseCorrectiveBtn.addEventListener("click", () => doOtr("corrective"));
@@ -3961,8 +4064,16 @@
           otrSmall_precision: new Array(minutes).fill(0),
           otrSmall_elbow: new Array(minutes).fill(0),
           otrSmall_warm: new Array(minutes).fill(0),
+          otrSmallWarm: new Array(minutes).fill(0), // legacy safeguard
           otrSmall_cold: new Array(minutes).fill(0),
           otrSmall_volunteer: new Array(minutes).fill(0),
+
+          // One-On-One Buttons (shades of teal)
+          otrOneOnOne_cloze: new Array(minutes).fill(0),
+          otrOneOnOne_written: new Array(minutes).fill(0),
+          otrOneOnOne_nonverbal: new Array(minutes).fill(0),
+          otrOneOnOne_warm: new Array(minutes).fill(0),
+          otrOneOnOne_cold: new Array(minutes).fill(0),
 
           // Legacy fallbacks
           otrChoral: new Array(minutes).fill(0),
@@ -4019,6 +4130,12 @@
 
           // Small Group Buttons
           if (e.kind.startsWith("otrSmall_")) {
+            if (!bins[e.kind]) bins[e.kind] = new Array(minutes).fill(0);
+            bins[e.kind][idx] += 1;
+          }
+
+          // One-On-One Buttons
+          if (e.kind.startsWith("otrOneOnOne_")) {
             if (!bins[e.kind]) bins[e.kind] = new Array(minutes).fill(0);
             bins[e.kind][idx] += 1;
           }
@@ -4082,6 +4199,8 @@
             sk = "structWhole";
           } else if (e.kind.startsWith("otrSmall_")) {
             sk = "structSmall";
+          } else if (e.kind.startsWith("otrOneOnOne_")) {
+            sk = "structIndividual";
           } else if (["otrChoral", "otrCloze", "otrWhiteboard", "otrWritten", "otrNonverbal", "otrOtherWhole"].includes(e.kind)) {
             sk = "structWhole";
           } else if (["otrGroupDisc", "otrTeamShare", "otrOtherSmall"].includes(e.kind)) {
@@ -5310,7 +5429,7 @@
         if (cur) targetLines.push(cur);
       }
 
-      function buildResultsLines({ educator, recordedOn, recordedFrom, durationMs, structWhole, structSmall, structPartners, structIndividual, wholeOtr, smallOtr, customOtrTotals, customPraiseTotals, specific, general, corrective, redirect, genCrit, indCrit, otrTotal, ratioText, otrRatioText, praiseRatioText, lessonTargetPosted, curriculaMaterialsUsed, lessonReadBefore, groupsStructured, allLessonElementsTaught, skippedLessonItems, regulationSpace, characterTraitGraphic, notes, engagementChecks, praiseRatings, skipSELObservations, skipQuestions, isSubsequentBlock, bins, events = [], includeOtr = true, includePraise = true }){
+      function buildResultsLines({ educator, recordedOn, recordedFrom, durationMs, structWhole, structSmall, structPartners, structIndividual, wholeOtr, smallOtr, oneOnOneOtr, customOtrTotals, customPraiseTotals, specific, general, corrective, redirect, genCrit, indCrit, otrTotal, ratioText, otrRatioText, praiseRatioText, lessonTargetPosted, curriculaMaterialsUsed, lessonReadBefore, groupsStructured, allLessonElementsTaught, skippedLessonItems, regulationSpace, characterTraitGraphic, notes, engagementChecks, praiseRatings, skipSELObservations, skipQuestions, isSubsequentBlock, bins, events = [], includeOtr = true, includePraise = true }){
         const titlePrefix = state.mode === 'Praise' ? 'Instructional Feedback' : state.mode === 'Lesson Structure' ? 'Lesson Structure' : state.mode === 'NotesOnly' ? 'Observation' : 'Opportunities to Respond';
         const lines = [
           `${titlePrefix} Timer Results`
@@ -5517,6 +5636,7 @@
         } else {
           const w = wholeOtr || {};
           const s = smallOtr || {};
+          const ooo = oneOnOneOtr || {};
 
           let totalWholeClicks = (w.choral || 0) + (w.written || 0) + (w.nonverbal || 0) + (w.cloze || 0) +
             (w.precision || 0) + (w.elbow || 0) + (w.tps || 0) + (w.warm || 0) + (w.cold || 0) +
@@ -5535,6 +5655,8 @@
               totalSmallClicks += (item.count || 0);
             }
           }
+
+          const totalOneOnOneClicks = (ooo.written || 0) + (ooo.nonverbal || 0) + (ooo.cloze || 0) + (ooo.warm || 0) + (ooo.cold || 0);
 
           if (totalWholeClicks > 0) {
             lines.push("Whole Group:");
@@ -5584,6 +5706,15 @@
                 lines.push(makeLine(`  ${item.label}: ${item.count}`, item.id && bins ? bins[item.id] : null, "#ea5d15"));
               }
             }
+          }
+
+          if (totalOneOnOneClicks > 0) {
+            lines.push("One-On-One:");
+            lines.push(makeLine(`  Written Responses: ${ooo.written || 0}`, bins && bins.otrOneOnOne_written, "#0d9488"));
+            lines.push(makeLine(`  Nonverbal Response: ${ooo.nonverbal || 0}`, bins && bins.otrOneOnOne_nonverbal, "#0891b2"));
+            lines.push(makeLine(`  Cloze Reading: ${ooo.cloze || 0}`, bins && bins.otrOneOnOne_cloze, "#0e7490"));
+            lines.push(makeLine(`  Warm Response: ${ooo.warm || 0}`, bins && bins.otrOneOnOne_warm, "#115e59"));
+            lines.push(makeLine(`  Cold Response: ${ooo.cold || 0}`, bins && bins.otrOneOnOne_cold, "#0f766e"));
           }
 
           lines.push(`Opportunities to Respond Total: ${otrTotal}`);
@@ -5675,6 +5806,13 @@
         if (kind === "otrSmall_groupDisc" || kind === "otrGroupDisc") return { group: "small", label: "Group Discussion", color: "#e55612" };
         if (kind === "otrSmall_teamShare" || kind === "otrTeamShare") return { group: "small", label: "Team Share", color: "#e0510f" };
 
+        // One-On-One
+        if (kind === "otrOneOnOne_written") return { group: "oneOnOne", label: "Written Responses", color: "#0d9488" };
+        if (kind === "otrOneOnOne_nonverbal") return { group: "oneOnOne", label: "Nonverbal Response", color: "#0891b2" };
+        if (kind === "otrOneOnOne_cloze") return { group: "oneOnOne", label: "Cloze Reading", color: "#0e7490" };
+        if (kind === "otrOneOnOne_warm") return { group: "oneOnOne", label: "Warm Response", color: "#115e59" };
+        if (kind === "otrOneOnOne_cold") return { group: "oneOnOne", label: "Cold Response", color: "#0f766e" };
+
         // Custom buttons
         if (state.customOtrButtons && state.customOtrButtons.length > 0) {
           const customMatch = state.customOtrButtons.find(c => c.id === kind);
@@ -5690,6 +5828,9 @@
 
         if (kind.startsWith("otrWhole") || kind.startsWith("otr_whole")) {
           return { group: "whole", label: "Whole Group OTR", color: "#7b47c4" };
+        }
+        if (kind.startsWith("otrOneOnOne")) {
+          return { group: "oneOnOne", label: "One-On-One OTR", color: "#0d9488" };
         }
         return { group: "small", label: "Small Group OTR", color: "#ea5d15" };
       }
@@ -6190,13 +6331,16 @@
 
         // Calculate heights, per-line Y positions, and right-side summary panel bounds for each block
         let totalH = pad;
-        for (const block of blocks) {
+        for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
+          const block = blocks[bIdx];
           let lineY = pad + 18;
           block.lineYPositions = [];
           let otrWholeFirstLineIdx = -1;
           let otrWholeLastLineIdx = -1;
           let otrSmallFirstLineIdx = -1;
           let otrSmallLastLineIdx = -1;
+          let otrOneOnOneFirstLineIdx = -1;
+          let otrOneOnOneLastLineIdx = -1;
           let praiseFirstCompLineIdx = -1;
           let praiseLastCompLineIdx = -1;
           let activeSection = "";
@@ -6208,7 +6352,7 @@
               block.lineYPositions.push(lineY);
               continue;
             }
-            if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:" || lineStr === "Five-Minute Increment Ratios:" || lineStr === "Notes:" || lineStr === "Engagement Check:") {
+            if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "One-On-One:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:" || lineStr === "Five-Minute Increment Ratios:" || lineStr === "Notes:" || lineStr === "Engagement Check:") {
               activeSection = lineStr;
             } else if (rawLine && typeof rawLine === "object" && rawLine.sparkline) {
               if (activeSection === "Whole Group:") {
@@ -6217,6 +6361,9 @@
               } else if (activeSection === "Small Group:") {
                 if (otrSmallFirstLineIdx === -1) otrSmallFirstLineIdx = i;
                 otrSmallLastLineIdx = i;
+              } else if (activeSection === "One-On-One:") {
+                if (otrOneOnOneFirstLineIdx === -1) otrOneOnOneFirstLineIdx = i;
+                otrOneOnOneLastLineIdx = i;
               } else if (activeSection === "Instructional Feedback:") {
                 if (praiseFirstCompLineIdx === -1) praiseFirstCompLineIdx = i;
                 praiseLastCompLineIdx = i;
@@ -6239,6 +6386,7 @@
           let maxPanelBottomLocalY = 0;
           let wgPanelLocalY = -1;
           let sgPanelLocalY = -1;
+          let oooPanelLocalY = -1;
           if (otrWholeFirstLineIdx !== -1 && otrWholeLastLineIdx !== -1) {
             const midY = (block.lineYPositions[otrWholeFirstLineIdx] + block.lineYPositions[otrWholeLastLineIdx]) / 2;
             wgPanelLocalY = Math.max(pad, midY - (155 / 2));
@@ -6253,11 +6401,24 @@
             sgPanelLocalY = Math.max(pad, targetSgY);
             maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, sgPanelLocalY + 155);
           }
+          if (otrOneOnOneFirstLineIdx !== -1 && otrOneOnOneLastLineIdx !== -1) {
+            const midY = (block.lineYPositions[otrOneOnOneFirstLineIdx] + block.lineYPositions[otrOneOnOneLastLineIdx]) / 2;
+            let targetOooY = midY - (155 / 2);
+            if (sgPanelLocalY !== -1 && targetOooY < sgPanelLocalY + 155 + 10) {
+              targetOooY = sgPanelLocalY + 155 + 10;
+            } else if (wgPanelLocalY !== -1 && targetOooY < wgPanelLocalY + 155 + 10) {
+              targetOooY = wgPanelLocalY + 155 + 10;
+            }
+            oooPanelLocalY = Math.max(pad, targetOooY);
+            maxPanelBottomLocalY = Math.max(maxPanelBottomLocalY, oooPanelLocalY + 155);
+          }
           let praisePanelLocalY = -1;
           if (praiseFirstCompLineIdx !== -1 && praiseLastCompLineIdx !== -1) {
             const midY = (block.lineYPositions[praiseFirstCompLineIdx] + block.lineYPositions[praiseLastCompLineIdx]) / 2;
             let targetPy = midY - (175 / 2);
-            if (sgPanelLocalY !== -1 && targetPy < sgPanelLocalY + 155 + 10) {
+            if (oooPanelLocalY !== -1 && targetPy < oooPanelLocalY + 155 + 10) {
+              targetPy = oooPanelLocalY + 155 + 10;
+            } else if (sgPanelLocalY !== -1 && targetPy < sgPanelLocalY + 155 + 10) {
               targetPy = sgPanelLocalY + 155 + 10;
             } else if (wgPanelLocalY !== -1 && targetPy < wgPanelLocalY + 155 + 10) {
               targetPy = wgPanelLocalY + 155 + 10;
@@ -6271,10 +6432,13 @@
             otrWholeLastLineIdx,
             otrSmallFirstLineIdx,
             otrSmallLastLineIdx,
+            otrOneOnOneFirstLineIdx,
+            otrOneOnOneLastLineIdx,
             praiseFirstCompLineIdx,
             praiseLastCompLineIdx,
             wgPanelLocalY,
             sgPanelLocalY,
+            oooPanelLocalY,
             praisePanelLocalY
           };
 
@@ -6285,6 +6449,9 @@
             totalH += block.chartH + 28;
           } else {
             block.chartH = 0;
+            if (bIdx < blocks.length - 1) {
+              totalH += 16;
+            }
           }
         }
 
@@ -6297,7 +6464,8 @@
 
         let currentYOffset = 0;
 
-        for (const block of blocks) {
+        for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
+          const block = blocks[bIdx];
           const totalMinutes = Math.max(1, Math.ceil(Math.max(0, block.durationMs || 60000) / 60000));
           const sparkX = 242;
           const sparkW = Math.min(236, Math.max(96, totalMinutes * 34));
@@ -6331,7 +6499,7 @@
                 break;
               } else if (lineStr.startsWith("  ")) {
                 notesEndIdx = i;
-              } else if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:") {
+              } else if (lineStr === "Whole Group:" || lineStr === "Small Group:" || lineStr === "One-On-One:" || lineStr === "Instructional Feedback:" || lineStr === "Observations:") {
                 let lastNote = i - 1;
                 while (lastNote > notesStartIdx && (block.lines[lastNote] === "" || block.lines[lastNote] === "__NOTES_END__")) {
                   lastNote--;
@@ -6716,7 +6884,7 @@
               }
             }
 
-            if (lineText === "Notes:" || lineText === "Observations:" || lineText === "Engagement Check:" || lineText === "Lesson Structure:" || lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "Instructional Feedback:" || lineText === "Five-Minute Increment Ratios:") {
+            if (lineText === "Notes:" || lineText === "Observations:" || lineText === "Engagement Check:" || lineText === "Lesson Structure:" || lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "One-On-One:" || lineText === "Instructional Feedback:" || lineText === "Five-Minute Increment Ratios:") {
               root.appendChild(el(svgNS, "text", {
                 x: pad + 4,
                 y: yPos,
@@ -6726,7 +6894,7 @@
                 "font-weight": 700,
                 fill: "#0f172a"
               }, lineText));
-              if (lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "Instructional Feedback:") {
+              if (lineText === "Whole Group:" || lineText === "Small Group:" || lineText === "One-On-One:" || lineText === "Instructional Feedback:") {
                 renderSparklineTimelineHeader(root, svgNS, sparkX, sparkW, colW, totalMinutes, yPos, fontSans);
               }
               continue;
@@ -6803,16 +6971,19 @@
             }, lineText));
           }
 
-          // Render right-side Total Column Sparkline Summary Panels (Whole Group, Small Group, Instructional Feedback Pyramid)
+          // Render right-side Total Column Sparkline Summary Panels (Whole Group, Small Group, One-On-One, Instructional Feedback Pyramid)
           const pMeta = block._panelMeta || {};
           const wgEvents = [];
           const sgEvents = [];
+          const oooEvents = [];
           const minuteWgEvents = Array.from({ length: totalMinutes }, () => []);
           const minuteSgEvents = Array.from({ length: totalMinutes }, () => []);
+          const minuteOooEvents = Array.from({ length: totalMinutes }, () => []);
           const wholeCounts = new Array(totalMinutes).fill(0);
           const smallCounts = new Array(totalMinutes).fill(0);
+          const oneOnOneCounts = new Array(totalMinutes).fill(0);
 
-          if (pMeta.wgPanelLocalY >= 0 || pMeta.sgPanelLocalY >= 0) {
+          if (pMeta.wgPanelLocalY >= 0 || pMeta.sgPanelLocalY >= 0 || pMeta.oooPanelLocalY >= 0) {
             for (const ev of (block.events || [])) {
               if (ev.kind === "transition") continue;
               const details = getOtrEventDetails(ev.kind);
@@ -6825,6 +6996,10 @@
                 sgEvents.push(ev);
                 minuteSgEvents[idx].push(ev);
                 smallCounts[idx] += 1;
+              } else if (details.group === "oneOnOne") {
+                oooEvents.push(ev);
+                minuteOooEvents[idx].push(ev);
+                oneOnOneCounts[idx] += 1;
               }
             }
           }
@@ -6857,6 +7032,22 @@
               totalCount: sgEvents.length,
               panelTitle: "TOTAL SMALL GROUP OPPORTUNITIES TO RESPOND",
               groupLabel: "Small Group",
+              transitionEvents: blockTransitions
+            });
+          }
+
+          if (pMeta.oooPanelLocalY >= 0) {
+            renderTotalGroupPanel(root, svgNS, {
+              panelY: currentYOffset + pMeta.oooPanelLocalY,
+              fontSans,
+              totalMinutes,
+              colW: panelColW,
+              sparkW: panelMaxSparkW,
+              counts: oneOnOneCounts,
+              minuteEvents: minuteOooEvents,
+              totalCount: oooEvents.length,
+              panelTitle: "TOTAL ONE-ON-ONE OPPORTUNITIES TO RESPOND",
+              groupLabel: "One-On-One",
               transitionEvents: blockTransitions
             });
           }
@@ -6929,7 +7120,7 @@
 
           currentYOffset += block.textBlockH;
 
-          // Render this block's line graph directly below this block's text lines (original location)
+          // Render this block's stacked bar chart if present, or a clean divider between consecutive blocks
           if (block.chartSvg) {
             root.appendChild(el(svgNS, "line", {
               x1: pad, y1: currentYOffset + 8,
@@ -6946,6 +7137,14 @@
             }
             root.appendChild(g);
             currentYOffset += (block.chartH || 465) + 28;
+          } else if (bIdx < blocks.length - 1) {
+            root.appendChild(el(svgNS, "line", {
+              x1: pad, y1: currentYOffset + 4,
+              x2: W - pad, y2: currentYOffset + 4,
+              stroke: "rgba(0,0,0,.15)",
+              "stroke-width": 1
+            }));
+            currentYOffset += 16;
           }
         }
 
@@ -6998,6 +7197,15 @@
           warm: bins.otrSmall_warm.reduce((a, b) => a + b, 0),
           cold: bins.otrSmall_cold.reduce((a, b) => a + b, 0),
           volunteer: bins.otrSmall_volunteer.reduce((a, b) => a + b, 0)
+        };
+
+        // Calculate One-On-One OTR totals
+        const oneOnOneOtrTotals = {
+          cloze: bins.otrOneOnOne_cloze.reduce((a, b) => a + b, 0),
+          written: bins.otrOneOnOne_written.reduce((a, b) => a + b, 0),
+          nonverbal: bins.otrOneOnOne_nonverbal.reduce((a, b) => a + b, 0),
+          warm: bins.otrOneOnOne_warm.reduce((a, b) => a + b, 0),
+          cold: bins.otrOneOnOne_cold.reduce((a, b) => a + b, 0)
         };
 
         const totalSpecific = bins.specific.reduce((a, b) => a + b, 0);
@@ -7087,13 +7295,12 @@
           
           let chartSvg = null;
           let modeEvents = [];
-          const structEvents = getStructEvents(state.otrEvents);
           if (renderMode === "Praise") {
              modeEvents = state.otrEvents.filter(e => [
                "specific","general","corrective","redirect","genCrit","indCrit",
                ...customPraiseIds
              ].includes(e.kind));
-             chartSvg = renderOtrMultiLineChartSVG(modeEvents, durationMs, structEvents);
+             chartSvg = null;
           } else if (renderMode === "Lesson Structure" || renderMode === "Engagement Check") {
              modeEvents = state.otrEvents.filter(e => ["structPartners","structIndividual"].includes(e.kind));
              chartSvg = renderEngagementStackedBarChartSVG(modeEvents, durationMs);
@@ -7104,7 +7311,7 @@
                e.kind.startsWith("otr") ||
                customIds.includes(e.kind)
              );
-             chartSvg = renderOtrMultiLineChartSVG(modeEvents, durationMs, structEvents);
+             chartSvg = null;
           } else {
              chartSvg = null;
           }
@@ -7133,6 +7340,7 @@
 
               wholeOtr: wholeOtrTotals,
               smallOtr: smallOtrTotals,
+              oneOnOneOtr: oneOnOneOtrTotals,
               customOtrTotals: customOtrTotals,
               customPraiseTotals: customPraiseTotals,
 
@@ -7232,6 +7440,7 @@
               structIndividual: totalStructIndividual,
               wholeOtr: wholeOtrTotals,
               smallOtr: smallOtrTotals,
+              oneOnOneOtr: oneOnOneOtrTotals,
               customOtrTotals: customOtrTotals,
               customPraiseTotals: customPraiseTotals,
               specific: totalSpecific,
@@ -7404,7 +7613,7 @@
           }
 
           const otrDetails = getOtrEventDetails(kind);
-          const groupLabel = otrDetails.group === "whole" ? "Whole Group" : "Small Group";
+          const groupLabel = otrDetails.group === "whole" ? "Whole Group" : (otrDetails.group === "oneOnOne" ? "One-On-One" : "Small Group");
           return { category: "Opportunities to Respond", eventName: otrDetails.label, detail: groupLabel };
         }
 
@@ -7447,10 +7656,12 @@
               customOtrTotals.whole.reduce((a, b) => a + (b.count || 0), 0);
             const totalSmallOtr = Object.values(smallOtrTotals).reduce((a, b) => a + b, 0) +
               customOtrTotals.small.reduce((a, b) => a + (b.count || 0), 0);
+            const totalOneOnOneOtr = Object.values(oneOnOneOtrTotals).reduce((a, b) => a + b, 0);
             lines.push(row(["Opportunities to Respond", "Total OTRs", totalOtr]));
             lines.push(row(["Opportunities to Respond", "Rate per Minute", formatOtrRate(totalOtr, durationMs)]));
             lines.push(row(["Opportunities to Respond", "Whole Group OTRs", totalWholeOtr]));
             lines.push(row(["Opportunities to Respond", "Small Group OTRs", totalSmallOtr]));
+            lines.push(row(["Opportunities to Respond", "One-On-One OTRs", totalOneOnOneOtr]));
           }
 
           if (isPraiseActive) {
