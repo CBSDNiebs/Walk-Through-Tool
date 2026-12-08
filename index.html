@@ -149,7 +149,7 @@
       text-align: center;
       padding: 4px 12px 0;
       margin: 0;
-      transition: opacity 0.28s var(--ease-apple), transform 0.32s var(--ease-apple);
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: opacity, transform;
     }
     .walkthrough-top-title h1 {
@@ -174,13 +174,13 @@
       border: 1px solid rgba(15, 23, 42, 0.06);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.72);
       padding: 14px 22px;
-      transition: opacity 0.28s var(--ease-apple), transform 0.32s var(--ease-apple);
+      transition: background-color 0.24s var(--ease-apple), border-color 0.24s var(--ease-apple), box-shadow 0.24s var(--ease-apple), opacity 0.64s cubic-bezier(0.4, 0, 0.2, 1), transform 0.68s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: opacity, transform;
     }
     .walkthrough-top-title.is-scroll-hidden,
     .details-fade-banner.is-scroll-hidden {
       opacity: 0;
-      transform: translateY(-20px);
+      transform: translateY(-12px);
       pointer-events: none;
     }
     .section-card.is-toggle-off{
@@ -2946,7 +2946,7 @@
           }
         };
 
-        applyVisibility(lastScrollY > 10);
+        applyVisibility(lastScrollY > 72);
 
         let rafId = null;
         const onScroll = () => {
@@ -2954,9 +2954,9 @@
           rafId = requestAnimationFrame(() => {
             rafId = null;
             const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-            if (currentY <= 8) {
+            if (currentY <= 24) {
               if (isHidden) applyVisibility(false);
-            } else if (currentY > lastScrollY && currentY > 12) {
+            } else if (currentY > lastScrollY && currentY > 72) {
               if (!isHidden) applyVisibility(true);
             }
             lastScrollY = currentY;
